@@ -6,7 +6,7 @@
 <title>Javier Camacho · Marketing Specialist</title>
 <meta name="description" content="Javier Camacho Carrasco, Marketing Specialist para gaming y tecnología: comunidad, email y CRM, eventos y datos. Y dos estudios de IA construidos desde cero.">
 <meta property="og:title" content="Javier Camacho · Marketing Specialist">
-<meta property="og:description" content="De día, marketing con resultados. De noche, mundos construidos con IA local.">
+<meta name="theme-color" content="#070a16"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2713%27 fill=%27%23ff6a1f%27/%3E%3C/svg%3E"><meta property="og:description" content="De día, marketing con resultados. De noche, mundos construidos con IA local.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Chakra+Petch:wght@500;600&display=swap" rel="stylesheet">
@@ -284,6 +284,44 @@ footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padd
 @media (max-width:860px){.hero .w,.fit .w,.cases .head .w,.slide .w,.craft .head,.rep,.des .top,.mq,.dept,.mp .t,.prof .w,.contact .w{grid-template-columns:minmax(0,1fr)}.sky{order:-1;width:min(100%,440px);margin:0 auto}.ad{position:relative;top:0;transform:none}.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){nav ul{display:none}.evs,.outs{grid-template-columns:minmax(0,1fr)}.belt{grid-template-columns:repeat(2,minmax(0,1fr))}.sat{padding:9px 12px}.sat span{font-size:12px;max-width:11em}.proof{grid-template-columns:minmax(0,1fr)}.proof .n{grid-row:auto;grid-column:1;text-align:left}.carts{grid-template-columns:repeat(2,minmax(0,1fr))}.res b{font-size:24px}.hero h1{font-size:44px}.dusk .lbl h2{font-size:48px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}#load{display:none}}
+
+/* ---------- guía y capturas ---------- */
+.guia{padding:clamp(60px,8vw,120px) 0 0}
+.guia .gt{max-width:46em;margin-bottom:26px}
+.guia h2{font-size:clamp(44px,5.4vw,84px);margin-bottom:14px}
+.guia h3.sub{font-size:clamp(28px,3vw,42px);margin:0 0 6px}
+.guia .sub+p{color:var(--n-mute);max-width:40em;margin-bottom:18px}
+.flow4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 38px;padding:0;list-style:none;counter-reset:f}
+.flow4 li{counter-increment:f;padding:16px 18px;border-radius:14px;border:1px solid var(--n-line);background:#0c1124;font-size:15px;color:var(--n-mute);line-height:1.4}
+.flow4 li::before{content:counter(f);display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:rgba(255,122,61,.14);color:var(--ember2);font:600 14px var(--hud);margin-bottom:10px}
+.flow4 b{display:block;color:var(--n-ink);font:600 17px var(--hud);margin-bottom:2px}
+.viewer{margin:0 0 clamp(44px,6vw,84px)}
+.vtabs{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 12px;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:#2a3358 transparent}
+.vtabs button{flex:none;scroll-snap-align:start;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--n-line);background:var(--n-raise);color:var(--n-mute);font:500 14px var(--hud);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.vtabs button:hover{color:var(--n-ink);border-color:#3a4772}
+.vtabs button[aria-selected=true]{background:var(--ember);border-color:var(--ember);color:#1a0d05}
+.night :focus-visible{outline-color:var(--ice)}
+.vfig{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--n-line);background:#080b17;box-shadow:0 40px 80px -40px #000}
+.vfig .bar{display:flex;align-items:center;gap:7px;padding:10px 14px;border-bottom:1px solid var(--n-line);background:#0c1124;font:500 12.5px var(--hud);color:var(--n-mute)}
+.vfig .bar i{width:10px;height:10px;border-radius:50%;background:#2a3358}
+.vfig .bar span{margin-left:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vfig .shot{position:relative;background:#05070f;aspect-ratio:1400/875}
+.vfig .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top left;transition:opacity .25s}
+.vfig .shot img.out{opacity:0}
+.vfig figcaption{padding:16px 18px 20px;color:#b3bddb;font-size:15.5px;line-height:1.5;min-height:6.4em}
+.vfig figcaption b{display:block;color:var(--n-ink);font:600 19px var(--hud);margin-bottom:4px}
+.phones{display:flex;gap:18px;justify-content:center;margin-top:26px;overflow-x:auto;padding:6px 4px 14px;scroll-snap-type:x proximity}
+.ph{flex:none;width:min(230px,66vw);margin:0;border:7px solid #1b2033;border-radius:30px;overflow:hidden;background:#0d111a}
+.ph img{display:block;width:100%;height:auto;aspect-ratio:560/1120;object-fit:cover;object-position:top}
+.mp .devs{margin-top:clamp(36px,5vw,64px)}
+.mp .devs h3{font-size:clamp(26px,2.6vw,36px);margin:0 0 6px}
+.mp .devs>p{color:var(--n-mute);max-width:42em;margin-bottom:18px}
+/* márgenes laterales: .mp, .prof y .guia sobrescribían el padding de .w */
+.mp,.prof,.guia{padding-inline:max(5vw,18px)}
+.ph{scroll-snap-align:start}
+.phones{scroll-padding-inline:4px}
+@media (max-width:860px){.flow4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.flow4{grid-template-columns:minmax(0,1fr)}.vfig figcaption{font-size:15px}.phones{justify-content:flex-start}}
 </style>
 </head>
 <body class="nojs">
@@ -297,14 +335,14 @@ footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padd
 <div>
 <p class="k">Marketing Specialist para gaming y tecnología, en Madrid</p>
 <h1><span class="l"><span>Hago crecer</span></span><span class="l"><span>comunidades.</span></span><span class="l ghost"><span>Y construyo mundos.</span></span></h1>
-<p class="lede">Llevo las redes, la newsletter, los eventos y los informes de una casa de vestuario histórica que viste cine y televisión: <b>Pinterest ×3</b>, <b>53 % de apertura</b> y <b>10+ eventos y exposiciones</b>.</p>
+<p class="lede">Llevo las redes, la newsletter, los eventos y los informes de una casa de vestuario histórica que viste cine y televisión: <b>Pinterest ×3</b>, <b>53 % de apertura en inglés</b> y <b>10+ eventos y exposiciones</b>.</p>
 <div class="cta"><a class="btn p" href="#encaje">Ver si encajo en tu equipo</a><a class="btn" href="#laboratorio">Ir al laboratorio</a></div>
 </div>
 <div class="sky" aria-hidden="true">
 <div class="ring"></div><div class="sun" id="sun"></div>
-<div class="sat a" data-d="18"><b>398K</b><span>impresiones al mes en Pinterest, el triple que hace un año</span></div>
-<div class="sat b" data-d="30"><b>53,3 %</b><span>de apertura en la newsletter; la media es el 22 %</span></div>
-<div class="sat c" data-d="12"><b>0,55 %</b><span>de rebote, desde un 25 % en la primera prueba</span></div>
+<div class="sat a" data-d="18"><b>398K</b><span>impresiones al mes en Pinterest, el triple en poco más de un año</span></div>
+<div class="sat b" data-d="30"><b>53,3 %</b><span>de apertura en la newsletter en inglés; la media es el 22 %</span></div>
+<div class="sat c" data-d="12"><b>0,55 %</b><span>de rebote en la lista en español, desde un 25 % en la primera prueba</span></div>
 </div>
 </div>
 </header>
@@ -332,8 +370,8 @@ footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padd
 <div>
 <div class="intro"><p class="k">Encaje con el puesto</p><h2 class="big">Lo que piden las ofertas, demostrado.</h2><p>Los requisitos que más se repiten en las ofertas de marketing, cada uno con una prueba real. Baja y míralos marcarse.</p></div>
 <div class="proofs">
-<div class="proof" data-k="0"><span class="req">Redes sociales y comunidad</span><h3>Pinterest, TikTok, YouTube e Instagram</h3><p>Tableros reorganizados con SEO para figurinistas y plan de lanzamiento del canal oficial de TikTok.</p><div class="n">×3<small>impresiones en Pinterest en un año</small></div></div>
-<div class="proof" data-k="1"><span class="req">Email marketing y CRM</span><h3>Newsletter bilingüe, de Zoho a Mailchimp</h3><p>Limpieza de la base, plantilla modular y segmentación por oficio.</p><div class="n">53,3 %<small>de apertura; la media es el 22 %</small></div></div>
+<div class="proof" data-k="0"><span class="req">Redes sociales y comunidad</span><h3>Pinterest, TikTok, YouTube e Instagram</h3><p>Tableros reorganizados con SEO para figurinistas y plan de lanzamiento del canal oficial de TikTok.</p><div class="n">×3<small>impresiones en Pinterest en poco más de un año</small></div></div>
+<div class="proof" data-k="1"><span class="req">Email marketing y CRM</span><h3>Newsletter bilingüe, de Zoho a Mailchimp</h3><p>Limpieza de la base, plantilla modular y segmentación por oficio.</p><div class="n">53,3 %<small>de apertura en inglés; la media es el 22 %</small></div></div>
 <div class="proof" data-k="2"><span class="req">Analítica y reporting</span><h3>Estudio de competencia automatizado</h3><p>Seis casas de vestuario en siete redes cada mes, con scripts que generan la presentación para el CEO.</p><div class="n">15+<small>informes mensuales entregados</small></div></div>
 <div class="proof" data-k="3"><span class="req">Eventos</span><h3>De los Premios Yvonne Blake al Mutua Madrid Open</h3><p>Espacios, presupuestos, proveedores, merchandising, montaje y seguimiento con HubSpot y UTM.</p><div class="n">10+<small>eventos y exposiciones</small></div></div>
 <div class="proof" data-k="4"><span class="req">Diseño gráfico y contenido</span><h3>Carteles, materiales de evento y vídeo vertical</h3><p>Carteles de gran formato, cartelería para la empresa del grupo en Alemania y vídeo para TikTok y Shorts.</p><div class="n">1,75 m<small>de alto, mis carteles más grandes</small></div></div>
@@ -418,8 +456,21 @@ footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padd
 </div>
 </div>
 </section>
+<section class="w guia" id="guia" aria-labelledby="guiaT">
+<div class="gt"><p class="hud">Guía del Departamento Quebrado</p><h2 id="guiaT">Cómo funciona por dentro.</h2><p class="lede">Es una oficina local con un agente por puesto. Estas capturas son del programa real, no de maquetas.</p></div>
+<ol class="flow4">
+<li><b>Escribo una orden</b>Pido una lámina, un texto o un sprite desde la oficina.</li>
+<li><b>Los agentes proponen</b>Cada departamento trabaja con el canon delante.</li>
+<li><b>Yo apruebo o corrijo</b>Mi nota se guarda para que aprendan.</li>
+<li><b>Entra en el canon</b>Lo aprobado alimenta todo lo demás.</li>
+</ol>
+<div class="viewer" id="vDQ" data-label="Salas del Departamento" data-title="Departamento Quebrado"></div>
+<h3 class="sub">El mundo que sale de ahí</h3>
+<p>Mapas, ciudades y ejércitos que leen del mismo canon.</p>
+<div class="viewer" id="vMQ" data-label="Mundo y juegos" data-title="El Mundo Quebrado"></div>
+</section>
 <section class="w mp">
-<div class="t"><div><p class="hud">Proyecto personal en desarrollo</p><h2>MoneyPrinter</h2><div class="badges"><span>100 % en local</span><span>Construido desde cero</span><span class="wip">Prototipo funcional</span></div></div><p class="lede">Una fábrica de contenido que vive en mi PC. Detecta qué temas tienen potencial, los produce y los deja listos para publicar. La coordina Scar, un agente propio, y la manejo desde una app para Android y escritorio.</p></div>
+<div class="t"><div><p class="hud">Proyecto personal en desarrollo</p><h2>Heisty</h2><div class="badges"><span>100 % en local</span><span>Construido desde cero</span><span class="wip">Prototipo funcional</span></div></div><p class="lede">Una fábrica de contenido que vive en mi PC. Detecta qué temas tienen potencial, los produce y los deja listos para publicar. La coordina Scar, un agente propio, y la manejo desde una app para Android y escritorio.</p></div>
 <div class="factory">
 <div class="belt"><i class="pk"></i><i class="pk b"></i><i class="pk c"></i>
 <div class="s6"><div class="ic">◎</div><b>Scouting</b><span>Temas y formatos con potencial viral</span></div>
@@ -431,8 +482,15 @@ footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padd
 </div>
 <div class="outs"><div class="out"><b>Vídeos de historia</b><span>Verticales y narrados</span></div><div class="out"><b>Música</b><span>Pistas propias</span></div><div class="out"><b>Libros en Amazon KDP</b><span>Colorear, pasatiempos y unir puntos</span></div><div class="out"><b>Scouting de viralidad</b><span>Decidir qué producir antes de producir</span></div></div>
 </div>
-<div class="gal" id="galMP"></div>
-<p class="why"><b>Por qué importa para un equipo de marketing:</b> pienso el contenido como una cadena de producción con datos al principio, sé automatizar lo repetitivo y entiendo la IA desde dentro, no solo como usuario.</p>
+<div class="gal" id="galMP"></div><div class="devs"><h3>Heisty, en el navegador y en el móvil</h3><p>La misma app, con la vista de escritorio y la de móvil. Son capturas reales de mis vídeos, libros e ideas. La interfaz todavía muestra el nombre antiguo (MoneyPrinter), porque el cambio a Heisty está pendiente.</p>
+<div class="viewer" id="vHS" data-label="Vistas de Heisty en el navegador" data-title="Heisty · navegador"></div>
+<div class="phones" aria-label="Heisty en el móvil">
+<figure class="ph"><img src="assets/hs-movil-videos.webp" width="560" height="1120" loading="lazy" alt="Heisty en el móvil: cuadrícula de vídeos verticales con su canal y estado"></figure>
+<figure class="ph"><img src="assets/hs-movil-ideas.webp" width="560" height="1120" loading="lazy" alt="Heisty en el móvil: guion para revisar con botones para proponer tema y lanzar el scout"></figure>
+<figure class="ph"><img src="assets/hs-movil-libros.webp" width="560" height="1120" loading="lazy" alt="Heisty en el móvil: lista de libros con portada, interior y ficha de Amazon"></figure>
+</div></div>
+
+<p class="why">Para un equipo de marketing, esto significa que planifico el contenido como una cadena de producción que arranca con datos, automatizo lo repetitivo y sé lo que la IA puede y no puede hacer, porque la he montado yo.</p>
 </section>
 <section class="prof" id="perfil">
 <div class="w">
@@ -446,7 +504,7 @@ footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padd
 <div class="grp"><h3>Lo que uso cada semana</h3><div class="tg"><span>HubSpot</span><span>Mailchimp</span><span>Zoho CRM</span><span>Google Analytics</span><span>Pinterest Analytics</span><span>UTM y landing pages</span><span>Canva</span><span>Illustrator</span><span>Microsoft 365</span><span>Python para informes</span><span>IA generativa en local</span></div></div>
 <div class="grp"><h3>Certificaciones</h3><div class="tg"><span>Google Analytics</span><span>HubSpot Marketing Software</span><span>HubSpot Inbound</span><span>Influencer Marketing</span><span>Digital PR</span><span>Gaming Marketing</span><span>Gestión de esports</span><span>Gen AI</span></div></div>
 <div class="grp"><h3>Idiomas</h3><div class="tg"><span>Español nativo</span><span>Inglés C2</span><span>Francés B1</span></div></div>
-<div class="grp"><h3>Trayectoria</h3><ul class="path"><li class="now"><b>Community Manager y Marketing Specialist</b><span>Casa de vestuario histórica, desde julio de 2025</span></li><li><b>Marketing Specialist en prácticas</b><span>Consultora tecnológica internacional, de marzo de 2024 a julio de 2025</span></li><li><b>Grado Superior en Marketing y Publicidad (Dual)</b><span>IES Clara del Rey, 2023–2025</span></li><li><b>Desarrollo de Videojuegos</b><span>Universidad Complutense de Madrid, 2018–2021</span></li></ul></div>
+<div class="grp"><h3>Trayectoria</h3><ul class="path"><li class="now"><b>Community Manager y Marketing Specialist</b><span>Casa de vestuario histórica, desde julio de 2025</span></li><li><b>Marketing Specialist en prácticas</b><span>Consultora tecnológica internacional, de marzo de 2024 a julio de 2025</span></li><li><b>Grado Superior en Marketing y Publicidad (Dual)</b><span>IES Clara del Rey, 2023–2025</span></li><li><b>Grado Superior en Comercio Internacional</b><span>Formación Profesional de Grado Superior</span></li><li><b>Desarrollo de Videojuegos</b><span>Universidad Complutense de Madrid, 2018–2021</span></li></ul></div>
 </div>
 </div>
 </section>
@@ -510,7 +568,7 @@ const gal=(id,list)=>{const el=$(id);if(!list.length){el.remove();return}el.inne
 gal('#galDept',MEDIA.dept);gal('#galMP',MEDIA.mp);
 
 const cases=[
-{t:"Pinterest: el triple de impresiones en un año",role:["","Responsable de principio a fin"],co:"Casa de vestuario histórica, desde julio de 2025",
+{t:"Pinterest: el triple de impresiones en poco más de un año",role:["","Responsable de principio a fin"],co:"Casa de vestuario histórica, desde julio de 2025",
 start:"Ninguna casa de vestuario de la competencia tenía Pinterest ni TikTok oficial. Convertí esa ventaja en tráfico.",
 res:[["Impresiones mensuales en Pinterest","≈132K","398K"],["Personas alcanzadas al mes","100K","201K"],["Clics de Pinterest a la web en un mes","","+195 %"]],vis:"pin",
 steps:["Audité y limpié los tableros y los reorganicé por épocas y tipos de vestuario.","Reescribí las descripciones de los pines con SEO pensado para figurinistas y profesionales audiovisuales.","Redacté el plan de lanzamiento del canal oficial de TikTok y produzco dos vídeos verticales por semana para TikTok y Shorts.","Llevo el Instagram de la submarca de joyería, con historias y dos carruseles SEO a la semana en inglés, y el de la empresa del grupo en Berlín."],
@@ -525,14 +583,14 @@ tools:["Mailchimp","Zoho CRM","HTML de email","Segmentación"],src:"Fuente: Mail
 {t:"Un estudio de competencia que se construye solo",role:["","Responsable de principio a fin"],co:"Casa de vestuario histórica, desde agosto de 2025",
 start:"Dirección quería saber cada mes cómo estaba la casa frente a sus competidoras internacionales. Lo diseñé y lo automaticé.",
 res:[["Informes mensuales entregados al CEO","","15+"],["Casas de vestuario comparadas","","6"],["Redes sociales analizadas","","7"]],vis:"flow",
-steps:["Diseñé un estudio mensual de 35 a 40 diapositivas que compara seis casas de vestuario internacionales en siete redes sociales.","Lo automaticé con scripts en Python y Node que leen las exportaciones de TikTok y Pinterest, guardan el histórico de KPI y generan la presentación con la imagen de marca.","Lo envío al CEO con dos o tres conclusiones del mes.","Construí además una base de datos comercial de figurinistas, investigada en IMDbPro y segmentada por país, para campañas de captación."],
-more:[],tools:["Python","Node","Excel","IMDbPro","PowerPoint"],src:"Puedes ver páginas reales del informe en «Así trabajo»."},
+steps:["Diseñé un estudio mensual de 35 a 40 diapositivas que compara seis casas de vestuario internacionales en siete redes sociales.","Lo automaticé con scripts en Python y Node que leen las exportaciones de TikTok y Pinterest, guardan el histórico de KPI y generan la presentación con la imagen de marca.","Lo envío al CEO con dos o tres conclusiones del mes.","Mantengo además una base de datos de figurinistas: anoto los estrenos de series y películas de plataformas y cines, nacionales e internacionales, busco en IMDbPro quién viste cada producción y la casa la usa para contactarles."],
+more:[["Base de figurinistas: hojas por puesto","diseñadores, ayudantes, ilustradores y auxiliares","4"],["Base de figurinistas: estrenos registrados","en el histórico, desde noviembre de 2025","Desde nov. 2025"]],tools:["Python","Node","Excel","IMDbPro","PowerPoint"],src:"Puedes ver páginas reales del informe en «Así trabajo»."},
 {t:"Un archivo de vestuario, ante el público",role:["sh","Compartido con la directora de PR"],co:"Casa de vestuario histórica, desde 2025",
 start:"Premios, exposiciones y eventos institucionales en los que la casa enseña su archivo, cada uno con su comunicación, sus materiales y su coordinación.",
 res:[["Menciones en prensa por los Premios Yvonne Blake","","13"],["Exposiciones en instituciones nacionales","","3"],["Embassy Cup 2026","","En marcha"]],vis:"ev",
 steps:["Premios Yvonne Blake: presencia de marca, cobertura en redes antes y durante la gala, diseño de materiales y trabajo en el propio evento.","Exposiciones con el ICEX, el Museo Arqueológico Nacional y la Casa Natal de Cervantes («Con capa y espada»): comunicación, PR y redes, diseño gráfico y relación con cada institución.","Diseño gráfico para eventos, oficinas y cartelería, incluida la de la empresa del grupo en Alemania.","Embassy Cup 2026: organizo la participación de la empresa en el torneo de fútbol diplomático."],
 more:[],tools:["Canva","Illustrator","Notas de prensa","Redes sociales"],src:"Fuente: dossier de menciones en prensa elaborado por mí."},
-{t:"Eventos de principio a fin, y medidos",role:["in","En prácticas, con autonomía"],co:"Consultora tecnológica internacional, de marzo de 2024 a julio de 2025",
+{t:"Eventos que organizo, vivo y mido",role:["in","En prácticas, con autonomía"],co:"Consultora tecnológica internacional, de marzo de 2024 a julio de 2025",
 start:"Eventos corporativos, de clientes y de captación de talento: los organizaba, estaba en ellos y después medía su impacto.",
 res:[["Piezas de merchandising personalizadas","","2.000+"],["Clientes alcanzados con automatización del CRM","","10.000+"],["Seguimiento de cada evento","","HubSpot + UTM"]],vis:"dv",
 steps:["Eventos 360°: búsqueda de espacios, contacto y negociación, presupuestos y fechas, por ejemplo cenas con clientes en restaurantes con estrella Michelin.","Diseñé merchandising personalizado para cada evento según su temática y seleccioné proveedores para las cestas de Navidad.","Estuve en cada evento: montaje, atención a clientes y coordinación con todos los participantes.","Seguí cada evento con workflows de HubSpot y landing pages propias medidas con UTM, e hice el informe y el análisis de los datos."],
@@ -653,6 +711,51 @@ new IntersectionObserver(es=>{v=es[0].isIntersecting;if(v&&RM)R.render(scene,cam
 const clk=new THREE.Clock();const loop=()=>{requestAnimationFrame(loop);if(!v)return;const t=clk.getElapsedTime();planet.rotation.y=t*.12;planet.rotation.x=my*.25;mat.emissiveIntensity=1.3+Math.sin(t*1.6)*.35;fr.rotation.y=-t*.05;fr.children.forEach(m=>{m.rotation.x+=m.userData.s;m.rotation.y+=m.userData.s});scene.rotation.y+=(mx*.35-scene.rotation.y)*.05;R.render(scene,cam)};
 if(!RM)loop()}}
 }
+</script>
+<script>
+(()=>{
+const DQ=[
+{t:"Las salas",r:"1400/875",src:"assets/dq-salas.webp",alt:"La oficina del Departamento Quebrado en vista isométrica, con el mapa de salas y la lista de agentes",d:"La oficina en vista isométrica, con diez salas (Escritura, Consejo, Mapa, Archivo, Hall, Taller de arte, Galería, Forja, Sala de magia y Juegos) y un agente en cada puesto. Escribo la orden abajo a la derecha y el departamento la reparte."},
+{t:"Mesa de encargos",r:"1400/875",src:"assets/dq-mesa.webp",alt:"Mesa de encargos con láminas por valorar y puntuación de 1 a 5",d:"Aquí pido láminas, textos y sprites. Cada propuesta se puntúa de 1 a 5 y admite un comentario."},
+{t:"Armería",r:"1400/875",src:"assets/dq-armeria.webp",alt:"Armería con los kits de equipo de cada unidad",d:"Kits de equipo de cada unidad, por facción: figura, casco, armadura, emblema, arma y escudo."},
+{t:"Láminas para los libros",r:"1400/875",src:"assets/dq-laminas.webp",alt:"Láminas para los libros con una ilustración de Ael'Astra y los botones para valorarla",d:"Veo cada lámina a tamaño real, leo qué debería mostrar y marco si lo cumple y si va al libro. Hay una pestaña por facción."},
+{t:"Códices maquetados",r:"1400/875",src:"assets/dq-codices.webp",alt:"Lista de códices maquetados pendientes de aprobación",d:"Los agentes maquetan los códices en Homebrewery y los proponen solos. Ninguno vale hasta que lo apruebo, y mi nota se guarda para que aprendan."}];
+const MQ=[
+{t:"Continente",r:"1400/875",src:"assets/mq-continente.webp",alt:"Mapa del continente del Mundo Quebrado con los territorios de cada facción",d:"El mapa del continente, con el territorio de cada facción y un buscador de lugares."},
+{t:"Mapa pintado",r:"1400/875",src:"assets/mq-mapa.webp",alt:"Mapa pintado del Mundo Quebrado con regiones y una línea de cronología",d:"El mapa pintado, con las regiones y una cronología que avanza por años."},
+{t:"Mundo vivo",r:"1400/875",src:"assets/mq-mundo-vivo.webp",alt:"Mundo vivo: mapa por turnos con reinos, ejércitos y controles de tiempo",d:"El mundo por turnos: estaciones, pueblos, crónicas, ejércitos y una cola de hechos que esperan mi decisión."},
+{t:"Comarca viva",r:"1400/875",src:"assets/mq-comarca.webp",alt:"Comarca viva de Ferbache en pixel art, con aldea, río y panel de controles",d:"La comarca de Ferbache en directo: hora del día, clima, estación y viento, vecinos que trabajan y edificios que puedo construir."},
+{t:"Capital",r:"1400/875",src:"assets/mq-capital.webp",alt:"Ficha de Ferbache, capital de nivel 3, con habitantes, casas y edificios",d:"La ficha de Ferbache, capital de nivel 3: 12.000 habitantes, 60 casas y los edificios del pueblo (gobierno, templo, mercado, forja, cuartel y torre)."},
+{t:"Batallas",r:"1366/768",src:"assets/mq-batalla.webp",alt:"Simulador de batallas con dos ejércitos chocando en una colina nevada",d:"El simulador de batallas: cada soldado es un soldado. Aquí, Colinas con nieve, 375 contra 368, con registro de combate, órdenes por unidad y minimapa. (Captura de octubre.)"}];
+const HS=[
+{t:"Vídeos",r:"1400/714",src:"assets/hs-escritorio-videos.webp",alt:"Heisty en el navegador: cuadrícula de 25 vídeos con filtros por canal",d:"Los vídeos que genera Heisty, con filtros por canal (Historia y mitos, Niveles, Minidramas, Historias Reddit) y su estado: aprobado, borrador o publicado."},
+{t:"Libros",r:"1400/714",src:"assets/hs-escritorio-libros.webp",alt:"Heisty en el navegador: libros con portada, interior y ficha de Amazon",d:"Cada libro tiene su portada, su interior y su ficha de Amazon, y se puede regenerar."}];
+const viewer=(root,items)=>{
+ if(!root)return;
+ const id=root.id;
+ root.innerHTML=`<div class="vtabs" role="tablist" aria-label="${root.dataset.label}">${items.map((it,i)=>`<button role="tab" id="${id}-t${i}" aria-controls="${id}-p" aria-selected="${i===0}" tabindex="${i===0?0:-1}">${it.t}</button>`).join('')}</div>
+ <figure class="vfig" id="${id}-p" role="tabpanel" aria-labelledby="${id}-t0"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>${root.dataset.title}</span></div><div class="shot"><img alt="" loading="lazy"></div><figcaption aria-live="polite"></figcaption></figure>`;
+ const tabs=[...root.querySelectorAll('[role=tab]')],img=root.querySelector('img'),shot=root.querySelector('.shot'),cap=root.querySelector('figcaption'),pan=root.querySelector('[role=tabpanel]');
+ let cur=-1;
+ const show=(i,focus)=>{
+  if(i===cur)return;cur=i;const it=items[i];
+  tabs.forEach((t,k)=>{t.setAttribute('aria-selected',k===i);t.tabIndex=k===i?0:-1});
+  if(focus)tabs[i].focus();
+  pan.setAttribute('aria-labelledby',tabs[i].id);
+  cap.innerHTML=`<b>${it.t}</b>${it.d}`;
+  shot.style.aspectRatio=it.r;
+  img.classList.add('out');
+  const n=new Image();n.onload=()=>{img.src=it.src;img.alt=it.alt;img.classList.remove('out')};n.onerror=()=>img.classList.remove('out');n.src=it.src;
+  const nx=items[(i+1)%items.length];if(nx){const p=new Image();p.src=nx.src}
+ };
+ tabs.forEach((t,i)=>{t.addEventListener('click',()=>show(i));t.addEventListener('keydown',e=>{
+  const k={ArrowRight:1,ArrowLeft:-1}[e.key];
+  if(k){e.preventDefault();show((cur+k+items.length)%items.length,true)}
+  else if(e.key==='Home'){e.preventDefault();show(0,true)}else if(e.key==='End'){e.preventDefault();show(items.length-1,true)}})});
+ show(0);
+};
+viewer(document.getElementById('vDQ'),DQ);viewer(document.getElementById('vMQ'),MQ);viewer(document.getElementById('vHS'),HS);
+})();
 </script>
 </body>
 </html>
