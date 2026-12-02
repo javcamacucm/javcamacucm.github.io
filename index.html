@@ -322,6 +322,39 @@ footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padd
 .phones{scroll-padding-inline:4px}
 @media (max-width:860px){.flow4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.flow4{grid-template-columns:minmax(0,1fr)}.vfig figcaption{font-size:15px}.phones{justify-content:flex-start}}
+
+/* ---------- hero cinematográfico ---------- */
+.hero{display:flex;flex-direction:column;justify-content:space-between;min-height:100svh;padding:0;background:linear-gradient(180deg,#7fa2ff 0%,#c9d8ff 38%,#ffd9b8 72%,#ffb98a 100%);isolation:isolate}
+.hero .hsky{position:absolute;inset:0;z-index:-1;overflow:hidden}
+.hero .hglow{position:absolute;left:50%;bottom:-20%;width:140vmax;aspect-ratio:1;transform:translateX(-50%);background:radial-gradient(circle,rgba(255,170,90,.75) 0%,rgba(255,170,90,.25) 30%,transparent 60%)}
+.hero .hsun{position:absolute;left:50%;bottom:calc(14% + 40px);width:min(54vw,620px);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle at 40% 36%,#fff2c4 0%,#ffc267 34%,var(--sun) 72%);box-shadow:0 0 120px 40px rgba(255,130,50,.55);will-change:transform}
+.hero .hm{position:absolute;left:0;width:100%;will-change:transform}
+.hero .hm1{bottom:16%;height:26%;opacity:.8}.hero .hm2{bottom:8%;height:22%}.hero .hm3{bottom:-1px;height:15%}
+.hero .hc{position:relative;display:block;padding-top:clamp(92px,14vh,130px);max-width:1280px;width:100%;margin-inline:auto}
+.hero h1{font-size:clamp(46px,6.6vw,118px);line-height:.94;max-width:12em}
+.hero h1 .l.ghost>span{-webkit-text-stroke:2.5px var(--d-ink)}
+.hero .lede{font-size:clamp(17px,1.4vw,21px);max-width:26em;margin:26px 0 28px;color:#2c3560}
+.hstats{position:relative;width:100%;margin:28px auto 0;padding-block:clamp(18px,3vh,34px) clamp(18px,3.5vh,40px);display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,2.4vw,40px);padding-inline:max(5vw,18px);max-width:1280px}.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:42%;background:linear-gradient(180deg,transparent,rgba(13,19,48,.62));z-index:-1;pointer-events:none}
+.hs b{display:block;font-weight:800;font-stretch:68%;font-size:clamp(46px,6.4vw,110px);line-height:.95;color:#fff;letter-spacing:-.02em;text-shadow:0 6px 40px rgba(5,7,15,.5);font-variant-numeric:tabular-nums}
+.hs span{display:block;color:#e6ebff;font-size:clamp(12px,1.05vw,15px);max-width:17em;margin-top:6px;line-height:1.35}
+.scue{position:absolute;left:50%;bottom:6px;width:22px;height:34px;border:2px solid rgba(255,255,255,.7);border-radius:12px;transform:translateX(-50%);display:none}
+.scue i{position:absolute;left:50%;top:6px;width:4px;height:7px;margin-left:-2px;border-radius:2px;background:#fff;animation:scue 1.6s infinite}
+@keyframes scue{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
+@media (prefers-reduced-motion:reduce){.scue i{animation:none}}
+.dusk .sunD{width:min(48vw,560px)}
+.rv{will-change:transform,opacity}
+@media (max-width:760px){
+ .hero{min-height:100svh}
+ .hero .hc{padding-top:92px}
+ .hero h1{font-size:clamp(40px,12.4vw,64px)}
+ .hero .hsun{width:78vw;bottom:calc(30% + 20px)}
+ .hero .hm1{bottom:30%}.hero .hm2{bottom:22%}.hero .hm3{height:24%}
+ .hstats{grid-template-columns:1fr;gap:8px;margin-top:20px;background:#0d1330;padding:18px 5vw 22px}.hero::after{display:none}
+ .hs{display:flex;align-items:baseline;gap:12px}.hs b{font-size:clamp(34px,10vw,46px);flex:none;min-width:3.4em}
+ .hs span{margin:0;font-size:12px;max-width:none}
+ .hero .lede{font-size:16px;margin:16px 0 18px}
+ .hero .cta .btn:not(.p){display:none}
+}
 </style>
 </head>
 <body class="nojs">
@@ -331,20 +364,20 @@ footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padd
 
 <main>
 <header class="hero" id="top">
-<div class="w">
-<div>
+<div class="hsky" aria-hidden="true"><div class="hglow"></div><div class="hsun" id="hsun"></div><svg class="hm hm1" viewBox="0 0 1440 260" preserveAspectRatio="none"><path d="M0 260V150L110 118 210 160 330 92 450 150 560 108 690 168 810 84 930 142 1050 100 1170 156 1290 112 1440 150V260Z" fill="#aab9ee"/></svg><svg class="hm hm2" viewBox="0 0 1440 200" preserveAspectRatio="none"><path d="M0 200V110L90 80 180 120 280 60 380 112 480 76 600 126 720 70 830 118 950 64 1070 116 1190 82 1310 120 1440 88V200Z" fill="#6f81d6"/></svg><svg class="hm hm3" viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0 120V70L120 46 240 78 360 40 480 74 600 50 720 80 840 44 960 76 1080 48 1200 78 1320 52 1440 70V120Z" fill="#0d1330"/></svg></div>
+<span id="sun" hidden></span>
+<div class="w hc">
 <p class="k">Marketing Specialist para gaming y tecnología, en Madrid</p>
 <h1><span class="l"><span>Hago crecer</span></span><span class="l"><span>comunidades.</span></span><span class="l ghost"><span>Y construyo mundos.</span></span></h1>
-<p class="lede">Llevo las redes, la newsletter, los eventos y los informes de una casa de vestuario histórica que viste cine y televisión: <b>Pinterest ×3</b>, <b>53 % de apertura en inglés</b> y <b>10+ eventos y exposiciones</b>.</p>
+<p class="lede">Community manager de una casa de vestuario histórica que viste cine y televisión. De noche, desarrollo un estudio de videojuegos en mi PC.</p>
 <div class="cta"><a class="btn p" href="#encaje">Ver si encajo en tu equipo</a><a class="btn" href="#laboratorio">Ir al laboratorio</a></div>
 </div>
-<div class="sky" aria-hidden="true">
-<div class="ring"></div><div class="sun" id="sun"></div>
-<div class="sat a" data-d="18"><b>398K</b><span>impresiones al mes en Pinterest, el triple en poco más de un año</span></div>
-<div class="sat b" data-d="30"><b>53,3 %</b><span>de apertura en la newsletter en inglés; la media es el 22 %</span></div>
-<div class="sat c" data-d="12"><b>0,55 %</b><span>de rebote en la lista en español, desde un 25 % en la primera prueba</span></div>
+<div class="hstats">
+<div class="hs"><b data-to="398" data-dec="0" data-suf="K">398K</b><span>impresiones al mes en Pinterest, el triple en poco más de un año</span></div>
+<div class="hs"><b data-to="53.3" data-dec="1" data-suf=" %">53,3 %</b><span>de apertura en la newsletter en inglés, con una media del 22 %</span></div>
+<div class="hs"><b data-to="0.55" data-dec="2" data-suf=" %">0,55 %</b><span>de rebote en la lista en español, desde un 25 % en la primera prueba</span></div>
 </div>
-</div>
+<a class="scue" href="#encaje" aria-label="Seguir bajando"><i></i></a>
 </header>
 
 <section class="where" aria-label="Eventos e instituciones"><div class="w"><p>He trabajado en o para</p><span>Premios Yvonne Blake</span><span>ICEX</span><span>Museo Arqueológico Nacional</span><span>Casa Natal de Cervantes</span><span>Mutua Madrid Open</span><span>Congreso ASLAN</span><span>Embassy Cup</span></div></section>
@@ -755,6 +788,31 @@ const viewer=(root,items)=>{
  show(0);
 };
 viewer(document.getElementById('vDQ'),DQ);viewer(document.getElementById('vMQ'),MQ);viewer(document.getElementById('vHS'),HS);
+})();
+</script>
+<script>
+(()=>{
+const RMq=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const fmt=(v,d)=>v.toFixed(d).replace('.',',');
+const cnt=(el,delay)=>{const to=+el.dataset.to,d=+el.dataset.dec,suf=el.dataset.suf||'';
+ if(RMq){el.textContent=fmt(to,d)+suf;return}
+ const o={v:0};el.textContent=fmt(0,d)+suf;
+ if(window.gsap)gsap.to(o,{v:to,duration:2.2,delay,ease:'power3.out',onUpdate:()=>{el.textContent=fmt(o.v,d)+suf}});
+ else el.textContent=fmt(to,d)+suf};
+const run=()=>{document.querySelectorAll('.hs b').forEach((b,i)=>cnt(b,.6+i*.25))
+ if(window.gsap&&!RMq){
+  gsap.fromTo('#hsun',{yPercent:70,scale:.8},{yPercent:0,scale:1,duration:2.2,ease:'expo.out'});
+  gsap.from('.hero .hs span',{opacity:0,y:14,duration:.8,stagger:.15,delay:1.1});
+  if(window.ScrollTrigger){
+   const t={trigger:'.hero',start:'top top',end:'bottom top',scrub:true};
+   gsap.to('#hsun',{yPercent:60,scale:1.12,ease:'none',scrollTrigger:t});
+   gsap.to('.hm1',{yPercent:-6,ease:'none',scrollTrigger:t});
+   gsap.to('.hm3',{yPercent:12,ease:'none',scrollTrigger:t});
+   gsap.to('.hero .hc',{yPercent:-12,opacity:.2,ease:'none',scrollTrigger:{...t,end:'60% top'}});
+   gsap.to('.hstats',{yPercent:-30,opacity:0,ease:'none',scrollTrigger:{...t,end:'70% top'}});
+   document.querySelectorAll('.fit .w>*,.craft .w>*,.prof .w>*,.contact .w>*').forEach(el=>gsap.from(el,{y:50,opacity:0,duration:.9,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%',once:true}}));
+  }}};
+setTimeout(run,1350);
 })();
 </script>
 </body>
