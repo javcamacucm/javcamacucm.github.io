@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Javier Camacho · Portfolio</title>
+<meta name="description" content="Javier Camacho Carrasco, Marketing Specialist para gaming y tecnología. Casos con datos reales, El Mundo Quebrado y MoneyPrinter.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=Chakra+Petch:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE two worlds in one page: a premium, data-first marketing portfolio by day, a cinematic game lab by night
+   IDEA a product launch page that cracks open, literally, into the Broken World; the split of the page is the story
+   PICTURE hero: floating 3D-tilt metric cards; lab: a real-time 3D cracked planet and an animated content factory
+   COLOUR day: white, ink #0b0b12, cobalt #2a35ff, coral #ff5a47; night: #06060c, ember #ff7a3d, mint #5ef2b8
+   TYPE Inter Tight display + Inter text by day; Chakra Petch for the lab
+   LAYOUT laptop: split hero, horizontal pinned metrics, sticky case columns; phone: everything stacks, no pins */
+:root{--ink:#0b0b12;--mute:#5b6075;--line:#e6e7ef;--soft:#f4f5fa;--cob:#2a35ff;--cor:#ff5a47;--ember:#ff7a3d;--mint:#5ef2b8;--night:#06060c;--n2:#0e0e1a;--nline:#23233a;--nmute:#a3a6c4;--d:"Inter Tight",Inter,system-ui,sans-serif;--g:"Chakra Petch","Inter Tight",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{color-scheme:light;scroll-padding-top:70px}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--d);margin:0;line-height:1.02;letter-spacing:-.03em;text-wrap:balance}
+a{color:inherit}
+img,svg,canvas{max-width:100%}
+.w{max-width:1240px;margin:0 auto;padding:0 max(5vw,18px)}
+.sec{padding:clamp(72px,10vw,140px) 0}
+.eyebrow{font-weight:600;font-size:15px;color:var(--cob);margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:22px;height:2px;background:currentColor}
+/* loader */
+#load{position:fixed;inset:0;z-index:100;background:var(--ink);color:#fff;display:grid;place-items:center;transition:clip-path 1s cubic-bezier(.7,0,.2,1);clip-path:inset(0 0 0 0)}
+#load.out{clip-path:inset(0 0 100% 0)}
+#load .nm{font-family:var(--d);font-weight:700;font-size:clamp(40px,8vw,96px);letter-spacing:-.04em;display:flex;overflow:hidden}
+#load .nm span{display:inline-block;transform:translateY(110%);animation:up .7s cubic-bezier(.2,.8,.2,1) forwards}
+#load .bar{width:min(320px,60vw);height:2px;background:#24243a;margin:22px auto 0;overflow:hidden}
+#load .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cob),var(--cor));animation:fill 1.1s .2s ease forwards}
+@keyframes up{to{transform:none}}@keyframes fill{to{width:100%}}
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:40;transition:background .3s,color .3s,border-color .3s;border-bottom:1px solid transparent}
+nav.sc{background:rgba(255,255,255,.82);backdrop-filter:blur(14px);border-color:var(--line)}
+nav.dark{background:rgba(6,6,12,.78);color:#fff;border-color:var(--nline)}
+nav .w{display:flex;align-items:center;justify-content:space-between;gap:10px 24px;height:64px}
+nav b{font-family:var(--d);font-size:19px;letter-spacing:-.02em}
+nav b i{font-style:normal;color:var(--cor)}
+nav ul{display:flex;gap:4px 22px;list-style:none;margin:0;padding:0;font-size:15px;font-weight:500}
+nav a{text-decoration:none;padding:8px 0;display:inline-block;opacity:.8}
+nav a:hover,nav a:focus-visible{opacity:1;color:var(--cor)}
+#prog{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0;transform:scaleX(0);background:linear-gradient(90deg,var(--cob),var(--cor));z-index:41}
+/* hero */
+.hero{min-height:100svh;display:flex;align-items:center;position:relative;overflow:hidden;padding:110px 0 60px;background:radial-gradient(900px 520px at 85% 15%,rgba(42,53,255,.10),transparent 70%),radial-gradient(700px 500px at 10% 90%,rgba(255,90,71,.08),transparent 70%),#fff}
+.hero .grid{position:absolute;inset:0;background-image:linear-gradient(#eef0f7 1px,transparent 1px),linear-gradient(90deg,#eef0f7 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at 60% 40%,#000 20%,transparent 75%);pointer-events:none}
+.hero .w{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(30px,5vw,70px);align-items:center;position:relative}
+.hero h1{font-size:clamp(44px,6.3vw,92px);font-weight:700}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
+.hero h1 .ln>span{display:inline-block}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--cob),var(--cor));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .sub{font-size:clamp(18px,1.6vw,21px);color:var(--mute);max-width:33em;margin:26px 0 30px}
+.rot{display:inline-grid;justify-items:start;vertical-align:bottom;height:1.6em;overflow:hidden;color:var(--ink);font-weight:600}
+.rot span{grid-area:1/1;transform:translateY(100%);opacity:0;transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .6s}
+.rot span.on{transform:none;opacity:1}.rot span.off{transform:translateY(-100%);opacity:0}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font-weight:600;text-decoration:none;border:1.5px solid var(--ink);transition:transform .25s,background .25s,color .25s}
+.btn.p{background:var(--ink);color:#fff}
+.btn:hover{transform:translateY(-2px)}
+.btn.p:hover{background:var(--cob);border-color:var(--cob)}
+.btn.go{background:transparent;color:var(--ink)}
+.btn.go:hover{background:var(--night);color:var(--mint);border-color:var(--night)}
+.btn:focus-visible{outline:3px solid var(--cob);outline-offset:3px}
+.deck{position:relative;height:min(560px,62vh);perspective:1200px}
+.deck .c{position:absolute;width:min(330px,80%);background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px 22px;box-shadow:0 30px 60px -30px rgba(20,24,80,.35),0 2px 6px rgba(20,24,80,.06);transform-style:preserve-3d;will-change:transform}
+.deck .c small{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute);font-weight:500}
+.deck .c small i{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px rgba(94,242,184,.25)}
+.deck .c strong{display:block;font-family:var(--d);font-size:44px;letter-spacing:-.03em;line-height:1.05;margin:6px 0 2px;white-space:nowrap}
+.deck .c span{font-size:14px;color:var(--mute)}
+.deck .c svg{display:block;margin-top:12px;width:100%;height:46px}
+.deck .c1{top:2%;left:4%}.deck .c2{top:30%;right:0}.deck .c3{bottom:4%;left:10%}
+.deck .c2 strong{color:var(--cob)}.deck .c3 strong{color:var(--cor);font-size:36px}
+.scrollcue{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);font-size:13px;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:8px}
+.scrollcue i{width:1px;height:38px;background:linear-gradient(var(--mute),transparent);animation:cue 1.8s infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+/* logos strip */
+.strip{border-block:1px solid var(--line);padding:22px 0;overflow:hidden;background:#fff}
+.marq{display:flex;gap:56px;width:max-content;animation:mq 38s linear infinite;font-family:var(--d);font-weight:600;font-size:20px;color:#9ba0b8;white-space:nowrap}
+.marq span::before{content:"✦";margin-right:56px;color:var(--cor)}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* metrics pinned */
+.mx{background:var(--ink);color:#fff;overflow:hidden}
+.mx .head{padding:clamp(64px,8vw,110px) 0 30px}
+.mx .head h2{font-size:clamp(38px,5vw,68px);max-width:14em}
+.mx .head p{color:#a8acc6;max-width:36em;margin:16px 0 0}
+.track{display:flex;gap:22px;padding:20px max(5vw,18px) clamp(64px,8vw,110px);width:max-content}
+.panel{width:min(560px,82vw);flex:none;border:1px solid #262838;border-radius:26px;padding:clamp(24px,3vw,38px);background:linear-gradient(160deg,#14152a,#0d0e1b);position:relative;overflow:hidden}
+.panel::after{content:"";position:absolute;right:-80px;top:-80px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(42,53,255,.35),transparent 70%)}
+.panel:nth-child(even)::after{background:radial-gradient(circle,rgba(255,90,71,.3),transparent 70%)}
+.panel .big{font-family:var(--d);font-weight:700;font-size:clamp(64px,9vw,128px);letter-spacing:-.05em;line-height:.95;white-space:nowrap}
+.panel h3{font-size:24px;margin:14px 0 10px;letter-spacing:-.02em}
+.panel p{color:#a8acc6;margin:0 0 14px;font-size:16px}
+.panel .src{font-size:13px;color:#7c809c;border-top:1px solid #262838;padding-top:12px;margin-top:18px}
+.panel .ft{display:flex;gap:10px;flex-wrap:wrap}
+.panel .ft span{font-size:13px;padding:4px 10px;border-radius:999px;border:1px solid #33354d;color:#d4d7ee}
+/* cases */
+.cases .intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;align-items:end;margin-bottom:clamp(40px,6vw,80px)}
+.cases .intro h2{font-size:clamp(40px,5.4vw,76px)}
+.cases .intro p{color:var(--mute);margin:0;max-width:32em}
+.legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.case{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,5vw,80px);padding:clamp(48px,6vw,90px) 0;border-top:1px solid var(--line)}
+.case .side{position:sticky;top:96px;align-self:start}
+.case .num{font-family:var(--d);font-weight:700;font-size:15px;color:var(--mute)}
+.case h3{font-size:clamp(32px,3.6vw,50px);margin:10px 0 14px}
+.case .meta{color:var(--mute);font-size:15px;margin-bottom:16px}
+.role{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;padding:7px 14px;border-radius:999px;background:#eef0ff;color:#1b23b5}
+.role::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.role.sh{background:#fff1ee;color:#b5321f}
+.role.in{background:#edfbf4;color:#0d7a4f}
+.case .start{margin-top:22px;padding:18px 20px;border-radius:16px;background:var(--soft);font-size:15px}
+.case .start b{display:block;font-size:13px;color:var(--mute);font-weight:600;margin-bottom:4px}
+.tools{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.tools span{font-size:13px;padding:4px 10px;border-radius:6px;border:1px solid var(--line);color:var(--mute)}
+.blk{margin-bottom:34px}
+.blk>h4{font-size:14px;font-family:Inter,sans-serif;font-weight:600;letter-spacing:0;color:var(--mute);margin-bottom:14px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.steps li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.steps li i{font-style:normal;font-family:var(--d);font-weight:700;color:var(--cob);font-size:15px;padding-top:2px}
+.res{display:grid;gap:10px}
+.r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 18px;align-items:center;padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:#fff}
+.r .k{font-weight:600;font-size:15px}
+.r .p{font-size:13px;color:var(--mute);grid-column:1}
+.r .v{grid-row:1/3;grid-column:2;text-align:right;font-family:var(--d);font-weight:700;font-size:clamp(22px,2.4vw,30px);letter-spacing:-.02em;white-space:nowrap}
+.r .v s{font-weight:500;color:#a2a6bb;font-size:.7em;margin-right:8px}
+.r .v.up{color:var(--cob)}
+.chart{border:1px solid var(--line);border-radius:20px;padding:22px;background:linear-gradient(180deg,#fff,#fafbff);margin-bottom:34px}
+.chart h4{font-size:20px;margin-bottom:4px}
+.chart .n{font-size:13px;color:var(--mute);margin:0 0 10px}
+.fig{position:relative;height:260px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.flowx{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;position:relative;margin-top:8px}
+.flowx div{background:var(--soft);border-radius:14px;padding:14px 12px;font-size:13px;color:var(--mute);position:relative}
+.flowx b{display:block;color:var(--ink);font-size:14px;margin-bottom:4px}
+.flowx div::before{content:attr(data-i);display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--cob);color:#fff;font-weight:700;margin-bottom:10px;font-family:var(--d)}
+.flowx div:nth-child(even)::before{background:var(--cor)}
+.pulse{position:absolute;top:-6px;left:0;width:12px;height:12px;border-radius:50%;background:var(--cor);box-shadow:0 0 0 6px rgba(255,90,71,.2);animation:run 4s linear infinite}
+@keyframes run{to{left:calc(100% - 12px)}}
+.evs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ev{border:1px solid var(--line);border-radius:16px;padding:16px 18px;background:#fff;transition:transform .3s,box-shadow .3s}
+.ev:hover{transform:translateY(-3px);box-shadow:0 20px 40px -25px rgba(20,24,80,.4)}
+.ev b{display:block;font-family:var(--d);font-size:19px;letter-spacing:-.01em}
+.ev span{display:block;font-size:14px;color:var(--mute);margin-top:4px}
+.ev em{display:inline-block;font-style:normal;font-size:12px;font-weight:600;margin-top:10px;padding:3px 9px;border-radius:999px;background:var(--soft);color:var(--mute)}
+.ev.now{border-color:var(--mint);background:#f3fdf8}
+.ev.now em{background:var(--mint);color:#063322}
+/* breach transition */
+.breach{position:relative;height:200vh;background:var(--night)}
+.breach .st{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;place-items:center}
+.breach .msg{text-align:center;color:#fff;padding:0 20px;position:relative;z-index:1}
+.breach .msg p{font-family:var(--g);color:var(--mint);font-size:17px;margin:0 0 14px}
+.breach .msg h2{font-size:clamp(40px,6vw,88px);max-width:12em;margin:0 auto}
+.breach .msg h2 span{color:var(--ember)}
+.half{position:absolute;top:0;bottom:0;width:50.5%;background:#fff;z-index:2;display:flex;align-items:center}
+.half.l{left:0;clip-path:polygon(0 0,100% 0,92% 18%,100% 34%,90% 52%,98% 70%,88% 86%,96% 100%,0 100%)}
+.half.r{right:0;clip-path:polygon(4% 0,100% 0,100% 100%,0 100%,8% 86%,-2% 70%,10% 52%,0 34%,8% 18%)}
+.half span{font-family:var(--d);font-weight:700;font-size:clamp(28px,4vw,56px);letter-spacing:-.03em;color:var(--ink);padding:0 8vw}
+.half.r span{margin-left:auto;text-align:right}
+.glowline{position:absolute;top:0;bottom:0;left:50%;width:3px;transform:translateX(-50%);background:linear-gradient(var(--ember),#ffb46b,var(--ember));box-shadow:0 0 30px 6px rgba(255,122,61,.7);z-index:3;opacity:0}
+/* lab */
+.lab{background:var(--night);color:#fff}
+.lab h2,.lab h3{font-family:var(--g);letter-spacing:-.01em}
+.lab .eyebrow{color:var(--mint);font-family:var(--g)}
+.mq{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,64px)}
+.mq .vis{position:sticky;top:64px;height:calc(100svh - 64px);align-self:start}
+#planet{position:absolute;inset:0;width:100%;height:100%;display:block}
+.mq .vis .tagp{position:absolute;left:0;bottom:24px;font-family:var(--g);font-size:14px;color:var(--nmute);display:flex;gap:10px;flex-wrap:wrap}
+.mq .vis .tagp span{padding:5px 12px;border:1px solid var(--nline);border-radius:999px;background:rgba(6,6,12,.6)}
+.mq .txt{padding:clamp(40px,8vh,90px) 0}
+.mq h2{font-size:clamp(46px,6vw,84px);line-height:.98}
+.mq .lead{font-size:19px;color:#cfd2ea;margin:22px 0}
+.mq p{color:var(--nmute)}
+.facs{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 34px}
+.facs span{font-family:var(--g);font-size:14px;padding:6px 12px;border-radius:6px;background:var(--n2);border:1px solid var(--nline)}
+.mods{display:grid;gap:12px}
+.mod{display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;padding:20px;border:1px solid var(--nline);border-radius:16px;background:linear-gradient(160deg,#11112a,#0a0a16);transition:border-color .3s,transform .3s}
+.mod:hover{border-color:var(--ember);transform:translateX(6px)}
+.mod svg{width:48px;height:48px}
+.mod h3{font-size:22px;margin-bottom:4px}
+.mod p{margin:0;font-size:15px}
+.chipsd{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.chipsd span{font:13px/1 ui-monospace,Menlo,monospace;padding:8px 11px;border-radius:6px;background:#0f0f1e;border:1px solid var(--nline);color:#c3c6e0}
+.mp{padding-top:clamp(80px,10vw,140px)}
+.mp .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;align-items:end;margin-bottom:40px}
+.mp h2{font-size:clamp(46px,6vw,84px);line-height:.98}
+.mp .top p{color:#cfd2ea;font-size:18px;margin:0}
+.badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.badges span{font-family:var(--g);font-size:15px;padding:8px 14px;border-radius:8px;border:1px solid var(--mint);color:var(--mint);background:rgba(94,242,184,.06)}
+.badges span.w{border-color:#ffb46b;color:#ffb46b;background:rgba(255,180,107,.06)}
+.factory{position:relative;border:1px solid var(--nline);border-radius:26px;padding:clamp(20px,3vw,34px);background:radial-gradient(800px 300px at 50% 0%,rgba(94,242,184,.08),transparent 70%),#0a0a15;overflow:hidden}
+.belt{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;position:relative}
+.belt::before{content:"";position:absolute;left:4%;right:4%;top:38px;height:2px;background:repeating-linear-gradient(90deg,#2e2e4a 0 10px,transparent 10px 18px)}
+.st6{position:relative;text-align:center}
+.st6 .ic{width:76px;height:76px;margin:0 auto 14px;border-radius:20px;display:grid;place-items:center;background:#131328;border:1px solid #2e2e4a;position:relative;z-index:1;font-family:var(--g);font-size:26px;color:var(--mint)}
+.st6:nth-child(even) .ic{color:#ffb46b}
+.st6 b{display:block;font-family:var(--g);font-size:17px}
+.st6 span{display:block;font-size:13px;color:var(--nmute);margin-top:4px}
+.pk{position:absolute;top:32px;width:14px;height:14px;border-radius:4px;background:var(--mint);box-shadow:0 0 16px var(--mint);z-index:2;animation:belt 6s linear infinite}
+.pk.b{background:#ffb46b;box-shadow:0 0 16px #ffb46b;animation-delay:-2s}.pk.c{animation-delay:-4s;background:#9aa2ff;box-shadow:0 0 16px #9aa2ff}
+@keyframes belt{0%{left:4%;opacity:0}5%{opacity:1}95%{opacity:1}100%{left:95%;opacity:0}}
+.outs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:28px}
+.out{border-radius:18px;padding:20px;border:1px solid var(--nline);background:#0f0f1e;position:relative;overflow:hidden}
+.out h3{font-size:21px;margin-bottom:6px}
+.out p{margin:0;font-size:14px;color:var(--nmute)}
+.out .st{display:inline-block;margin-top:14px;font-size:12px;font-family:var(--g);padding:3px 9px;border-radius:999px;background:rgba(255,180,107,.12);color:#ffb46b}
+.out::before{content:"";position:absolute;inset:auto -30% -60% auto;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(94,242,184,.18),transparent 70%)}
+.why{margin-top:28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.why div{padding:18px 20px;border-left:2px solid var(--mint);background:rgba(255,255,255,.02)}
+.why b{display:block;font-family:var(--g);font-size:17px;margin-bottom:4px}
+.why span{font-size:15px;color:var(--nmute)}
+.player{padding-top:clamp(80px,10vw,140px)}
+.player .top{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,60px);align-items:start}
+.player h2{font-size:clamp(40px,5vw,68px)}
+.player p{color:var(--nmute)}
+.carts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;perspective:900px}
+.cart{border-radius:16px;padding:16px;min-height:130px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;position:relative;overflow:hidden;transform-style:preserve-3d;transition:transform .2s}
+.cart b{font-family:var(--g);font-size:18px;line-height:1.15}
+.cart span{font-size:13px;opacity:.9}
+.cart::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,rgba(255,255,255,.22),transparent 40%);pointer-events:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chips span{font-size:14px;padding:6px 12px;border-radius:999px;border:1px solid var(--nline);background:var(--n2)}
+.back{height:120px;background:linear-gradient(var(--night),#fff)}
+/* skills & path */
+.sk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.sk .box{border:1px solid var(--line);border-radius:20px;padding:24px}
+.sk h3{font-size:24px;margin-bottom:14px}
+.sk .tg{display:flex;flex-wrap:wrap;gap:8px}
+.sk .tg span{font-size:14px;padding:6px 12px;border-radius:999px;background:var(--soft)}
+.path{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin-top:30px;position:relative}
+.path::before{content:"";position:absolute;left:0;right:0;top:9px;height:2px;background:var(--line)}
+.path .pt{padding-right:18px;position:relative}
+.path .pt::before{content:"";display:block;width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid var(--cob);margin-bottom:16px;position:relative}
+.path .pt.now::before{background:var(--cob);box-shadow:0 0 0 6px rgba(42,53,255,.15)}
+.path b{display:block;font-family:var(--d);font-size:18px;line-height:1.2;letter-spacing:-.01em}
+.path span{display:block;font-size:14px;color:var(--mute);margin-top:6px}
+.ttl{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px;margin-bottom:34px}
+.ttl h2{font-size:clamp(38px,4.8vw,64px)}
+.ttl p{color:var(--mute);margin:0}
+/* contact */
+.contact{background:var(--ink);color:#fff;position:relative;overflow:hidden}
+.contact::before{content:"";position:absolute;width:900px;height:900px;right:-300px;top:-300px;border-radius:50%;background:radial-gradient(circle,rgba(42,53,255,.35),transparent 65%)}
+.contact .w{position:relative;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:30px;align-items:end}
+.contact h2{font-size:clamp(48px,7vw,110px)}
+.contact h2 em{font-style:normal;color:var(--cor)}
+.contact p{color:#b5b9d4;max-width:30em;font-size:18px}
+.contact ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.contact li>a,.contact li>div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 20px;border-radius:16px;border:1px solid #2a2c44;text-decoration:none;transition:background .25s,border-color .25s;overflow-wrap:anywhere}
+.contact li a:hover{background:#15172e;border-color:var(--cob)}
+.contact small{display:block;font-size:13px;color:#8d91ad}
+footer{background:var(--ink);color:#8d91ad;font-size:14px;border-top:1px solid #20223a}
+footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding-block:22px}
+/* reveal */
+.js .rv{opacity:0;transform:translateY(40px)}
+@media (max-width:980px){.flowx{grid-template-columns:repeat(2,minmax(0,1fr))}.belt{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:22px}.belt::before,.pk{display:none}.outs{grid-template-columns:repeat(2,minmax(0,1fr))}.path{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:26px}.path::before{display:none}.sk{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:820px){.hero .w,.cases .intro,.case,.mq,.mp .top,.player .top,.contact .w{grid-template-columns:minmax(0,1fr)}.case .side{position:static}.mq .vis{position:relative;top:0;height:70vw;max-height:520px}.deck{height:420px}.why{grid-template-columns:minmax(0,1fr)}.breach{height:auto}.breach .st{position:relative;height:auto;min-height:70svh;padding:80px 0}.half,.glowline{display:none}.track{width:auto;flex-direction:column;padding-inline:max(5vw,18px)}.panel{width:auto}}
+@media (max-width:560px){nav ul{display:none}.evs,.outs,.carts{grid-template-columns:minmax(0,1fr)}.carts{grid-template-columns:repeat(2,minmax(0,1fr))}.belt{grid-template-columns:repeat(2,minmax(0,1fr))}.path{grid-template-columns:minmax(0,1fr)}.deck .c{width:86%}.deck .c strong{font-size:36px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}#load{display:none}.breach{height:auto}.breach .st{position:relative;height:auto;padding:100px 0}.half,.glowline{display:none}}
+</style>
+</head>
+<body>
+<div id="load" aria-hidden="true"><div><div class="nm"><span style="animation-delay:.05s">J</span><span style="animation-delay:.1s">a</span><span style="animation-delay:.15s">v</span><span style="animation-delay:.2s">i</span><span style="animation-delay:.25s">e</span><span style="animation-delay:.3s">r</span><span style="animation-delay:.35s">&nbsp;</span><span style="animation-delay:.4s;color:#ff5a47">C.</span></div><div class="bar"><i></i></div></div></div>
+<div id="prog"></div>
+<nav id="nav"><div class="w"><b>Javier Camacho<i>.</i></b><ul><li><a href="#cifras">Cifras</a></li><li><a href="#casos">Casos</a></li><li><a href="#laboratorio">Laboratorio</a></li><li><a href="#contacto">Contacto</a></li></ul></div></nav>
+
+<header class="hero">
+<div class="grid"></div>
+<div class="w">
+<div>
+<div class="eyebrow">Javier Camacho Carrasco · Marketing Specialist · Madrid</div>
+<h1><span class="ln"><span>Marketing que</span></span><span class="ln"><span>se nota en</span></span><span class="ln"><span><em>los números.</em></span></span></h1>
+<p class="sub">En una casa de vestuario histórica que viste cine y televisión me encargo de <span class="rot" id="rot"><span class="on">la comunidad.</span><span>la newsletter.</span><span>los eventos.</span><span>los informes.</span><span>el SEO de Pinterest.</span></span><br>Y fuera del trabajo construyo, desde cero y en local, mis propios estudios de IA.</p>
+<div class="cta"><a class="btn p" href="#casos">Ver casos con datos →</a><a class="btn go" href="#laboratorio">Entrar al laboratorio</a></div>
+</div>
+<div class="deck" id="deck" aria-label="Resultados destacados">
+<div class="c c1" data-d="22"><small><i></i>Pinterest · oct 2026</small><strong>398.112</strong><span>impresiones al mes · ×3 desde sept 2025</span><svg viewBox="0 0 300 46" preserveAspectRatio="none"><path d="M0 40 L100 34 L200 26 L240 4 L300 12" fill="none" stroke="#2a35ff" stroke-width="3" stroke-linejoin="round"/></svg></div>
+<div class="c c2" data-d="34"><small><i></i>Newsletter · edición en inglés</small><strong>53,3 %</strong><span>de apertura · la media de Mailchimp es 22 %</span></div>
+<div class="c c3" data-d="16"><small><i></i>Calidad de la base · lista en español</small><strong>25 % → 0,55 %</strong><span>de rebote, de la primera prueba a hoy</span></div>
+</div>
+</div>
+<div class="scrollcue">Desliza<i></i></div>
+</header>
+
+<div class="strip" aria-label="Eventos e instituciones"><div class="marq"><span>Premios Yvonne Blake</span><span>ICEX</span><span>Museo Arqueológico Nacional</span><span>Casa Natal de Cervantes</span><span>Mutua Madrid Open</span><span>Congreso ASLAN</span><span>Embassy Cup</span><span>Expocinema</span><span>Premios Yvonne Blake</span><span>ICEX</span><span>Museo Arqueológico Nacional</span><span>Casa Natal de Cervantes</span><span>Mutua Madrid Open</span><span>Congreso ASLAN</span><span>Embassy Cup</span><span>Expocinema</span></div></div>
+
+<section class="mx" id="cifras">
+<div class="w head"><div class="eyebrow" style="color:#9aa2ff">Cifras</div><h2>Cinco resultados medibles y con fuente.</h2><p>Cada número lleva su periodo, su punto de partida y de dónde sale. Todos son de canales que llevo yo.</p></div>
+<div class="pin"><div class="track" id="track">
+<div class="panel"><div class="big" data-n="3" data-pre="×">×3</div><h3>Impresiones mensuales en Pinterest</h3><p>De unas 132.000 en septiembre de 2025 a 398.112 en octubre de 2026, con limpieza de tableros y SEO para figurinistas.</p><div class="ft"><span>Responsable</span><span>SEO</span></div><div class="src">Fuente: Pinterest Analytics, informes mensuales. Sept 2025 calculado con el +54,7 % interanual.</div></div>
+<div class="panel"><div class="big" data-n="53.3" data-dec="1" data-suf=" %">53,3 %</div><h3>Apertura de la newsletter en inglés</h3><p>Abril de 2026, con 1.522 envíos. La media general de Mailchimp está en el 22 %.</p><div class="ft"><span>Responsable</span><span>Mailchimp</span></div><div class="src">Fuente: Mailchimp, informe de abril de 2026.</div></div>
+<div class="panel"><div class="big">0,55 %</div><h3>Rebote de la lista en español</h3><p>Partía del 25 % en la primera prueba desde Zoho CRM (agosto de 2025). Hoy envío a más de 2.000 profesionales por campaña.</p><div class="ft"><span>Responsable</span><span>Limpieza de CRM</span></div><div class="src">Fuente: Mailchimp, newsletter de septiembre de 2026.</div></div>
+<div class="panel"><div class="big" data-n="195" data-pre="+" data-suf=" %">+195 %</div><h3>Clics de Pinterest a la web</h3><p>242 clics salientes en octubre de 2026 frente a septiembre, con una audiencia que pasa de 100.630 a 201.000 personas al mes.</p><div class="ft"><span>Responsable</span><span>SEO</span></div><div class="src">Fuente: Pinterest Analytics, octubre de 2026.</div></div>
+<div class="panel"><div class="big" data-n="13">13</div><h3>Menciones en prensa · Premios Yvonne Blake</h3><p>Del 11 de noviembre al 4 de diciembre: 20 Minutos, Heraldo, El Periódico de Aragón, la web del Ayuntamiento de Madrid, CIMA y más.</p><div class="ft"><span>Compartido con la directora de PR</span></div><div class="src">Fuente: dossier de menciones elaborado por mí.</div></div>
+</div></div>
+</section>
+
+<section class="cases sec" id="casos">
+<div class="w">
+<div class="intro rv"><div><div class="eyebrow">Casos</div><h2>Qué hice, cómo y qué cambió.</h2></div><div><p>Cada caso indica mi papel. Las empresas van anonimizadas; los eventos e instituciones, con su nombre. Doy referencias y nombres si me los pides.</p><div class="legend"><span class="role">Responsable de principio a fin</span><span class="role sh">Compartido con la dirección de PR</span><span class="role in">Prácticas, con autonomía</span></div></div></div>
+<div id="caselist"></div>
+</div>
+</section>
+
+<section class="breach" id="laboratorio" aria-label="Transición al laboratorio">
+<div class="st">
+<div class="half l"><span>De día,<br>marketing.</span></div>
+<div class="half r"><span>De noche,<br>mundos.</span></div>
+<div class="glowline"></div>
+<div class="msg"><p>// laboratorio personal · todo en local · desde cero</p><h2>Cuando cierro el portátil, <span>construyo estudios de IA.</span></h2></div>
+</div>
+</section>
+
+<section class="lab">
+<div class="w">
+<div class="mq" id="mq">
+<div class="vis"><canvas id="planet" aria-label="Planeta quebrado en 3D"></canvas><div class="tagp"><span>Proyecto personal</span><span>En desarrollo</span><span>41 despliegues</span></div></div>
+<div class="txt">
+<div class="eyebrow">Proyecto 01</div>
+<h2>El Mundo Quebrado</h2>
+<p class="lead">Un universo propio de fantasía medieval oscura, con pólvora y vapor, y un estudio entero de agentes de IA que trabaja sobre él: el Departamento Quebrado.</p>
+<p>El objetivo es un wargame indie de miniaturas en el que el lore, el arte, los modelos 3D y las simulaciones salgan de un único canon. Funciona en local, en mi PC: cada agente hace de departamento de un estudio de videojuegos, consulta el canon antes de crear y espera mi aprobación en cada decisión.</p>
+<div class="facs"><span>12 facciones</span><span>Ael'Astra</span><span>Thal'Korae</span><span>Helvandar</span><span>Xal'Akrin</span><span>Khazad</span><span>Zhaekar</span><span>Los Cuervos</span><span>Corte del Silencio</span><span>Ael'Nochtar</span><span>Códex de 162 páginas</span></div>
+<div class="mods" id="mods"></div>
+<div class="chipsd"><span>LLM locales · Ollama / Qwen</span><span>ComfyUI · Krea</span><span>Entrenamiento LoRA</span><span>RAG sobre el canon</span><span>Agentes</span><span>Voz XTTS-v2</span><span>Python · SQLite</span><span>Impresión 3D en resina</span></div>
+</div>
+</div>
+
+<div class="mp" id="mp">
+<div class="top rv"><div><div class="eyebrow">Proyecto 02</div><h2>MoneyPrinter</h2><div class="badges"><span>100 % en local</span><span>Construido desde cero</span><span class="w">Prototipo: todo funciona a medias</span></div></div><p>Una fábrica de contenido que vive en mi PC. Detecta qué puede funcionar, lo produce y lo prepara para publicar: vídeos, música y libros. La dirige Scar, un agente que coordina al resto, y la manejo desde una app propia para Android y escritorio.</p></div>
+<div class="factory rv">
+<div class="belt"><i class="pk"></i><i class="pk b"></i><i class="pk c"></i>
+<div class="st6"><div class="ic">◎</div><b>Scouting</b><span>Temas y formatos con potencial viral</span></div>
+<div class="st6"><div class="ic">✎</div><b>Guion</b><span>Un agente que aprende de cada corrección</span></div>
+<div class="st6"><div class="ic">◉</div><b>Voz</b><span>Narración en castellano con énfasis</span></div>
+<div class="st6"><div class="ic">♪</div><b>Música</b><span>Generada en local, sin voz bajo la narración</span></div>
+<div class="st6"><div class="ic">▣</div><b>Montaje</b><span>Vertical, con subtítulos</span></div>
+<div class="st6"><div class="ic">↗</div><b>Salida</b><span>Lista para redes y Amazon</span></div>
+</div>
+<div class="outs">
+<div class="out"><h3>Vídeos de historia</h3><p>Piezas verticales narradas para redes sociales.</p><span class="st">En desarrollo</span></div>
+<div class="out"><h3>Música</h3><p>Pistas propias generadas en el PC.</p><span class="st">En desarrollo</span></div>
+<div class="out"><h3>Libros en Amazon KDP</h3><p>Colorear, pasatiempos y unir puntos.</p><span class="st">En desarrollo</span></div>
+<div class="out"><h3>Scouting de viralidad</h3><p>Qué temas y formatos producir antes de producir.</p><span class="st">En desarrollo</span></div>
+</div>
+</div>
+<div class="why rv"><div><b>Pienso como un estudio</b><span>Divido el trabajo en departamentos y reglas, igual que haría un equipo de contenido.</span></div><div><b>Datos antes de producir</b><span>El scouting decide qué se fabrica: la misma lógica que aplico a un plan de marketing.</span></div><div><b>Sin depender de la nube</b><span>Modelos locales, coste cero por pieza y control total sobre lo que se genera.</span></div></div>
+</div>
+
+<div class="player" id="jugador">
+<div class="top">
+<div class="rv"><div class="eyebrow">Jugador</div><h2>Hablo el idioma de los jugadores porque soy uno.</h2><p>Estudié Desarrollo de Videojuegos en la Universidad Complutense de Madrid y después me formé en marketing de videojuegos y gestión de esports. Lo que más me engancha de un juego es la personalización: crear personajes, unidades y ciudades hasta sentirlos míos.</p><div class="chips"><span>Desarrollo de Videojuegos · UCM</span><span>Gaming Marketing · Coursera</span><span>Gestión de esports · edX</span><span>Rol de mesa con reglas de Baldur's Gate 3</span></div></div>
+<div class="carts rv" id="carts"></div>
+</div>
+</div>
+</div>
+<div style="height:clamp(80px,10vw,140px)"></div>
+<div class="back"></div>
+</section>
+
+<section class="sec" id="habilidades">
+<div class="w">
+<div class="ttl rv"><div><div class="eyebrow">Habilidades</div><h2>Lo que uso cada semana.</h2></div><p>Español nativo · inglés C2 (EF SET) · francés B1</p></div>
+<div class="sk rv" id="sk"></div>
+<div class="ttl rv" style="margin-top:clamp(70px,9vw,120px)"><div><div class="eyebrow">Trayectoria</div><h2>De dónde vengo.</h2></div></div>
+<div class="path rv">
+<div class="pt now"><b>Community Manager y Marketing Specialist</b><span>Casa de vestuario histórica · jul 2025 – hoy</span></div>
+<div class="pt"><b>Marketing Specialist (prácticas)</b><span>Consultora tecnológica internacional · mar 2024 – jul 2025</span></div>
+<div class="pt"><b>Marketing Specialist (prácticas)</b><span>Tecnología médica · 2023 · estudio de mercado nacional</span></div>
+<div class="pt"><b>Grado Superior en Marketing y Publicidad (Dual)</b><span>IES Clara del Rey · 2023 – 2025</span></div>
+<div class="pt"><b>Desarrollo de Videojuegos</b><span>Universidad Complutense de Madrid · 2018 – 2021</span></div>
+</div>
+</div>
+</section>
+
+<section class="contact sec" id="contacto">
+<div class="w">
+<div><div class="eyebrow" style="color:#9aa2ff">Contacto</div><h2>¿Hablamos de tu próximo <em>lanzamiento?</em></h2><p>Busco un puesto de marketing o community en una empresa de videojuegos o tecnología. Comparto referencias completas y los nombres de las empresas.</p></div>
+<ul>
+<li><a href="mailto:javcamachocarrasco@gmail.com"><div><small>Email</small>javcamachocarrasco@gmail.com</div><span>→</span></a></li>
+<li><a href="https://www.linkedin.com/in/javiercamachocarrasco"><div><small>LinkedIn</small>linkedin.com/in/javiercamachocarrasco</div><span>↗</span></a></li>
+<li><div><div><small>Ubicación</small>Madrid · disponible para entrevistas</div></div></li>
+</ul>
+</div>
+</section>
+<footer><div class="w"><span>© 2026 Javier Camacho Carrasco</span><span>Empresas reales con nombre omitido a propósito · datos de mis propios informes</span></div></footer>
+
+<script src="js/gsap.min.js"></script>
+<script src="js/ScrollTrigger.min.js"></script>
+<script src="js/three.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const HAS=typeof gsap!=='undefined'&&typeof ScrollTrigger!=='undefined'&&!RM;
+if(HAS)document.documentElement.classList.add('js');
+
+/* ---------- data ---------- */
+const cases=[
+{n:"01",t:"Pinterest de 132.000 a 398.000 impresiones al mes",co:"Casa de vestuario histórica · jul 2025 – hoy",role:["","Responsable de principio a fin"],
+start:"Pinterest rondaba las 132.000 impresiones al mes (sept 2025). Ninguna casa de la competencia tenía Pinterest ni TikTok oficial.",
+tools:["Pinterest Analytics","SEO","SmugMug","TikTok","YouTube Shorts","Instagram"],
+chart:"pin",
+steps:["Audité y limpié los tableros de Pinterest y los reorganicé por épocas y tipos de vestuario.","Reescribí las descripciones de los pines con SEO pensado para figurinistas y profesionales audiovisuales.","Redacté el plan de lanzamiento del canal oficial de TikTok y produzco dos vídeos verticales por semana para TikTok y Shorts con material existente.","Llevo el Instagram de la submarca de joyería (historias y dos carruseles SEO por semana, en inglés) y el de la empresa del grupo en Berlín; apoyo en la cuenta principal."],
+res:[["Impresiones en Pinterest","sept 2025 → oct 2026","≈132K","398K"],["Audiencia mensual en Pinterest","sept → oct 2026","100.630","201.000"],["Clics de Pinterest a la web","oct 2026 frente a sept","","+195 %"],["Visualizaciones del Instagram de joyería","sept 2026, en un mes","","×7,4"],["Visualizaciones en TikTok","oct → nov 2026","917","2.016"]]},
+{n:"02",t:"De una prueba de 500 correos a una newsletter que se abre",co:"Casa de vestuario histórica · ago 2025 – hoy",role:["","Responsable de principio a fin"],
+start:"La base estaba en Zoho CRM, con un límite de 500 envíos al día. La primera prueba rebotó un 7 % en inglés y un 25 % en español.",
+tools:["Mailchimp","Zoho CRM","HTML de email","Segmentación"],
+chart:"nl",
+steps:["Diseñé y lancé la prueba de envío en español e inglés desde Zoho CRM en agosto de 2025.","Pasé la newsletter a Mailchimp para enviar a toda la base y limpié los contactos hasta que el rebote dejó de ser un problema.","Monté una plantilla modular y responsive (más de la mitad la lee en el móvil) y una sección fija, «Detrás de las costuras», que presenta un departamento de la casa cada mes.","Cada mes preparo el informe para dirección y segmento las audiencias por oficio: figurinista, supervisor de vestuario…"],
+res:[["Apertura, edición en inglés","abril 2026 · media Mailchimp 22 %","42 %","53,3 %"],["Rebote, lista en español","ago 2025 → sept 2026","25 %","0,55 %"],["Rebote, lista en inglés","ago 2025 → sept 2026","7 %","0,23 %"],["Destinatarios por envío","prueba → hoy","500","2.020"],["Contactos en Mailchimp","dic 2025 → dic 2026","2.936","3.575"]]},
+{n:"03",t:"Un estudio de competencia que se construye solo",co:"Casa de vestuario histórica · ago 2025 – hoy",role:["","Responsable de principio a fin"],
+start:"Dirección necesitaba saber cada mes cómo estaba la casa frente a sus competidoras internacionales en redes.",
+tools:["Python","Node","Excel","IMDbPro","PowerPoint"],
+chart:"flow",
+steps:["Diseñé un estudio mensual de 35 a 40 diapositivas: 6 casas de vestuario internacionales en 7 redes sociales.","Lo automaticé: scripts en Python y Node leen las exportaciones de TikTok y Pinterest, guardan el histórico de KPI y generan la presentación con la imagen de marca.","Lo envío al CEO con dos o tres conclusiones del mes, de dos líneas cada una.","Además, construí una base de datos comercial de figurinistas investigada en IMDbPro y segmentada por país para campañas de captación."],
+res:[["Informes mensuales entregados","desde agosto de 2025","","15+"],["Casas × redes analizadas","cada mes","","6 × 7"],["Destinatario","con 2–3 conclusiones","","CEO"]]},
+{n:"04",t:"Llevar un archivo de vestuario ante el público",co:"Casa de vestuario histórica · 2025 – hoy",role:["sh","Compartido con la directora de PR"],
+start:"La casa participa en premios, exposiciones y eventos institucionales, y cada uno necesita comunicación, materiales y coordinación.",
+tools:["Canva","Illustrator","Notas de prensa","Redes sociales"],
+chart:"ev",
+steps:["Premios Yvonne Blake: presencia de marca, cobertura en redes antes y durante la gala, diseño de materiales y trabajo en el propio evento.","Exposiciones con el ICEX, el Museo Arqueológico Nacional y la Casa Natal de Cervantes («Con capa y espada»): comunicación, PR y redes, diseño gráfico y relación con cada institución.","Diseño gráfico para eventos, oficinas y cartelería, incluida la de la empresa del grupo en Alemania.","Embassy Cup 2026: organizo la participación de la empresa en el torneo de fútbol diplomático. Comparé proveedores de merchandising e imprenta por precio, calidad y plazo."],
+res:[["Menciones en prensa, Premios Yvonne Blake","11 nov – 4 dic","","13"],["Instituciones nacionales","exposiciones","","3"]]},
+{n:"05",t:"Eventos de principio a fin, y después medidos",co:"Consultora tecnológica internacional · mar 2024 – jul 2025",role:["in","Prácticas, con autonomía"],
+start:"La consultora organizaba eventos corporativos, de clientes y de captación de talento, y necesitaba ejecutarlos y medir su impacto.",
+tools:["HubSpot","Landing pages","UTM","CRM","Excel"],
+chart:"dv",
+steps:["Eventos 360°: búsqueda de espacios, contacto y negociación, presupuestos y fechas, por ejemplo cenas con clientes en restaurantes con estrella Michelin.","Diseñé merchandising personalizado para cada evento según su temática (más de 2.000 piezas) y seleccioné proveedores para las cestas de Navidad.","Estuve en cada evento: montaje y desmontaje, atención a clientes y coordinación con todos los participantes.","Seguí cada evento con workflows de HubSpot y landing pages propias medidas con UTM, y después hice el informe y el análisis de los datos."],
+res:[["Piezas de merchandising personalizadas","2024 – 2025","","2.000+"],["Clientes alcanzados con automatización del CRM","2024 – 2025","","10.000+"]]}
+];
+
+const charts={
+pin:()=>`<div class="chart"><h4>Impresiones mensuales en Pinterest</h4><p class="n">Sept 2025 calculado con el +54,7 % interanual de mi informe de septiembre de 2026.</p><div class="fig" data-chart="pin"><svg></svg></div></div>`,
+nl:()=>`<div class="chart"><h4>Antes y después</h4><p class="n">Primera prueba (ago 2025) frente a envíos recientes. Fuente: Mailchimp.</p><div class="fig" data-chart="nl" style="height:240px"><svg></svg></div></div>`,
+flow:()=>`<div class="chart"><h4>Cómo se construye el informe</h4><p class="n">De las exportaciones en bruto a la bandeja del CEO.</p><div style="position:relative"><i class="pulse"></i><div class="flowx"><div data-i="1"><b>Exportaciones</b>TikTok, Pinterest, Meta, YouTube, LinkedIn</div><div data-i="2"><b>Python</b>Limpia fechas, filtra el mes, une fuentes</div><div data-i="3"><b>Histórico</b>KPI mes a mes en JSON</div><div data-i="4"><b>Presentación</b>Node genera las diapositivas</div><div data-i="5"><b>Dirección</b>Tres conclusiones del mes</div></div></div></div>`,
+ev:()=>`<div class="evs" style="margin-bottom:34px">${[["Premios Yvonne Blake","Premios al diseño de vestuario","Marca · redes · evento"],["ICEX","Exposición y presentación bilingüe","PR · diseño"],["Museo Arqueológico Nacional","Exposición","PR · diseño · institución"],["Casa Natal de Cervantes","«Con capa y espada»","PR · diseño · institución"],["Expocinema","Feria internacional, Hungría","Presencia de marca"],["Embassy Cup 2026","36 embajadas, 680 jugadores y 2.300+ visitantes en la última edición","Ahora",1]].map(([b,s,e,now])=>`<div class="ev${now?' now':''}"><b>${b}</b><span>${s}</span><em>${e}</em></div>`).join('')}</div>`,
+dv:()=>`<div class="evs" style="margin-bottom:34px">${[["Mutua Madrid Open 2025","Presencia corporativa en el Masters de tenis"],["Congreso ASLAN 2025","Congreso nacional del sector TI"],["Foro de empleo 2025","Comunidad de Madrid, talento con discapacidad"],["Cenas Michelin","Espacio, presupuesto y fecha con clientes"],["Cestas de Navidad","Selección de proveedores"],["Seguimiento","Workflow de HubSpot + landing con UTM + informe"]].map(([b,s])=>`<div class="ev"><b>${b}</b><span>${s}</span></div>`).join('')}</div>`
+};
+
+$('#caselist').innerHTML=cases.map(c=>`<article class="case"><div class="side rv"><div class="num">Caso ${c.n}</div><h3>${c.t}</h3><div class="meta">${c.co}</div><span class="role ${c.role[0]}">${c.role[1]}</span><div class="start"><b>Punto de partida</b>${c.start}</div><div class="tools">${c.tools.map(x=>`<span>${x}</span>`).join('')}</div></div><div class="main">${charts[c.chart]().replace('class="chart"','class="chart rv"').replace('class="evs"','class="evs rv"')}<div class="blk rv"><h4>Qué hice</h4><ol class="steps">${c.steps.map((s,i)=>`<li><i>${String(i+1).padStart(2,'0')}</i><span>${s}</span></li>`).join('')}</ol></div><div class="blk rv"><h4>Resultados</h4><div class="res">${c.res.map(([k,p,a,b])=>`<div class="r"><span class="k">${k}</span><span class="p">${p}</span><span class="v up">${a?`<s>${a}</s>`:''}${b}</span></div>`).join('')}</div></div></div></article>`).join('');
+
+const mods=[
+["Lore y canon","Crónica de las eras, códex por facción y un agente guardián que rechaza lo que rompa las reglas del mundo.","M8 6h22a4 4 0 014 4v28H12a4 4 0 01-4-4zM12 38a4 4 0 010-8h22"],
+["Pipeline de arte","Fichas de personaje y láminas por facción, puntuadas por mí, con entrenamiento LoRA por pueblo.","M6 34l10-12 8 8 6-6 12 10zM28 12a4 4 0 108 0 4 4 0 00-8 0"],
+["Simulador de batallas","Inspirado en Total War: soldados individuales, moral y estandartes, caballería en cuña, terreno y altura.","M10 38L30 10M30 10h6v6M38 38L18 10M18 10h-6v6"],
+["Mundo vivo","Continente por turnos: cada estación las facciones construyen, reclutan e intrigan según su canon.","M24 6a18 18 0 100 36 18 18 0 000-36zM6 24h36M24 6c6 6 6 30 0 36M24 6c-6 6-6 30 0 36"],
+["Mesa de rol","Campañas con amigos desde el móvil y un Máster con voz en castellano.","M24 4l16 10v20L24 44 8 34V14zM8 14l16 10 16-10M24 24v20"],
+["Miniaturas","Del concepto a la malla 3D imprimible en resina: el final físico del wargame.","M14 40h20M18 40v-6h12v6M24 34V20M16 20h16l-4-12h-8z"]];
+$('#mods').innerHTML=mods.map(([h,p,d])=>`<div class="mod rv"><svg viewBox="0 0 48 48" fill="none" stroke="#ff7a3d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg><div><h3>${h}</h3><p>${p}</p></div></div>`).join('');
+
+const games=[["League of Legends","Riot Games","#0a7c8c"],["Valorant","Riot Games","#d8344a"],["Teamfight Tactics","Riot Games","#7b5cd6"],["4X y RTS","Gran estrategia y tiempo real","#2a35ff"],["City builders","Gestión y simulación","#178f62"],["Cyberpunk 2077","Historia para un jugador","#b89200"],["Ghost of Tsushima","Historia para un jugador","#a8322b"],["Mount & Blade: Warband","Sandbox medieval","#6b4a2f"],["Spore","Crear y evolucionar","#1f86c9"]];
+$('#carts').innerHTML=games.map(([b,s,c])=>`<div class="cart" style="background:${c}"><b>${b}</b><span>${s}</span></div>`).join('');
+
+const sk=[["Marketing",["Community management","Redes sociales y SEO","Contenido y copywriting","Email marketing","CRM y automatización","Marketing de eventos","PR digital","Influencer marketing","Estudios de mercado","Reporting y KPI"]],["Herramientas",["HubSpot","Mailchimp","Zoho CRM","Google Analytics","UTM","Canva","Illustrator","Inkscape","Microsoft 365","Python para informes","IA local y agentes"]],["Certificaciones",["Google Analytics","HubSpot Marketing Software","HubSpot Inbound","Influencer Marketing · HubSpot","Digital PR · HubSpot","Gaming Marketing · Coursera","Gestión de esports · edX","Gen AI Level 1"]]];
+$('#sk').innerHTML=sk.map(([h,l])=>`<div class="box"><h3>${h}</h3><div class="tg">${l.map(x=>`<span>${x}</span>`).join('')}</div></div>`).join('');
+
+/* ---------- charts ---------- */
+const drawPin=(fig)=>{const s=fig.querySelector('svg'),W=fig.clientWidth,H=fig.clientHeight;const d=[["Sept 25",131800,"≈132K"],["Sept 26",203890,"204K"],["Oct 26",398112,"398K"],["Nov 26",337601,"338K"]];const m={l:8,r:44,t:30,b:30},iw=W-m.l-m.r,ih=H-m.t-m.b,mx=420000;const X=i=>m.l+iw*i/(d.length-1),Y=v=>m.t+ih-ih*v/mx;const pts=d.map((p,i)=>[X(i),Y(p[1])]);const line=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');const area=line+` L${X(d.length-1)} ${m.t+ih} L${X(0)} ${m.t+ih}Z`;
+s.innerHTML=`<defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a35ff" stop-opacity=".22"/><stop offset="1" stop-color="#2a35ff" stop-opacity="0"/></linearGradient></defs>${[0,200000,400000].map(v=>`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#eceef5"/><text x="${W-m.r+6}" y="${Y(v)+4}" font-size="12" fill="#8a8fa8">${v/1000}K</text>`).join('')}<path d="${area}" fill="url(#ag)" class="ar"/><path d="${line}" fill="none" stroke="#2a35ff" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" class="ln" pathLength="1" style="stroke-dasharray:1;stroke-dashoffset:${fig.dataset.done?0:1}"/>${pts.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="${i==2?7:5}" fill="${i==2?'#ff5a47':'#fff'}" stroke="${i==2?'#fff':'#2a35ff'}" stroke-width="3"/><text x="${Math.min(Math.max(p[0],24),W-m.r-10)}" y="${p[1]-14}" text-anchor="middle" font-size="13" font-weight="700" fill="${i==2?'#ff5a47':'#0b0b12'}" style="paint-order:stroke;stroke:#fff;stroke-width:4px">${d[i][2]}</text><text x="${Math.min(Math.max(p[0],24),W-m.r-10)}" y="${H-8}" text-anchor="middle" font-size="12" fill="#8a8fa8">${d[i][0]}</text>`).join('')}`;};
+const drawNl=(fig)=>{const s=fig.querySelector('svg'),W=fig.clientWidth,H=fig.clientHeight;const rows=[["Rebote ES",25,0.55,"25 %","0,55 %",30,1],["Rebote EN",7,0.23,"7 %","0,23 %",30,1],["Apertura EN",42,53.3,"42 %","53,3 %",60,0]];const lw=Math.min(110,W*.28),bw=W-lw-70,rh=(H-10)/rows.length;
+s.innerHTML=rows.map(([l,a,b,ta,tb,mx,down],i)=>{const y=i*rh+rh/2,xa=lw+bw*a/mx,xb=lw+bw*b/mx;return `<text x="0" y="${y+5}" font-size="14" font-weight="600" fill="#0b0b12">${l}</text><line x1="${lw}" x2="${lw+bw}" y1="${y}" y2="${y}" stroke="#eceef5" stroke-width="10" stroke-linecap="round"/><line x1="${xa}" x2="${fig.dataset.done?xb:xa}" y1="${y}" y2="${y}" stroke="${down?'#5ef2b8':'#2a35ff'}" stroke-width="10" stroke-linecap="round" class="mv" data-x="${xb}"/><circle cx="${xa}" cy="${y}" r="7" fill="#c3c6d6"/><circle cx="${fig.dataset.done?xb:xa}" cy="${y}" r="9" fill="${down?'#0d7a4f':'#2a35ff'}" class="dot" data-x="${xb}"/><text x="${xa}" y="${y-16}" text-anchor="middle" font-size="12" fill="#8a8fa8">${ta}</text><text x="${lw+bw+10}" y="${y+5}" font-size="15" font-weight="700" fill="${down?'#0d7a4f':'#2a35ff'}">${tb}</text>`}).join('');};
+const figs=$$('.fig');const draw=()=>figs.forEach(f=>f.dataset.chart=='pin'?drawPin(f):drawNl(f));draw();const ro=new ResizeObserver(draw);figs.forEach(f=>ro.observe(f));
+const animFig=f=>{f.dataset.done=1;if(!HAS){draw();return}if(f.dataset.chart=='pin'){gsap.to(f.querySelector('.ln'),{strokeDashoffset:0,duration:1.6,ease:'power2.out'});gsap.from(f.querySelectorAll('circle,text'),{opacity:0,duration:.5,stagger:.05,delay:.4})}else{f.querySelectorAll('.mv').forEach(l=>gsap.to(l,{attr:{x2:+l.dataset.x},duration:1.4,ease:'power3.out'}));f.querySelectorAll('.dot').forEach(c=>gsap.to(c,{attr:{cx:+c.dataset.x},duration:1.4,ease:'power3.out'}))}};
+
+/* ---------- hero text rotator ---------- */
+const rot=$$('#rot span');let ri=0;if(!RM)setInterval(()=>{rot[ri].className='off';ri=(ri+1)%rot.length;rot.forEach((s,i)=>{if(i!==ri&&s.className!=='off')s.className=''});rot[ri].className='on';setTimeout(()=>rot.forEach((s,i)=>{if(i!==ri)s.className=''}),650)},2300);
+
+/* ---------- deck tilt ---------- */
+const deck=$('#deck');if(deck&&!RM){const cs=deck.querySelectorAll('.c');addEventListener('pointermove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;cs.forEach(c=>{const d=+c.dataset.d;c.style.transform=`translate3d(${x*d}px,${y*d}px,0) rotateY(${x*10}deg) rotateX(${-y*10}deg)`})},{passive:true})}
+$$('.cart').forEach(c=>{c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`rotateY(${x*18}deg) rotateX(${-y*18}deg) translateZ(10px)`});c.addEventListener('pointerleave',()=>c.style.transform='')});
+
+/* ---------- nav + progress ---------- */
+const nav=$('#nav'),prog=$('#prog'),lab=$('section.lab'),br=$('.breach'),ct=$('#contacto');
+const onS=()=>{const h=document.documentElement,y=h.scrollTop;prog.style.transform=`scaleX(${y/(h.scrollHeight-h.clientHeight||1)})`;nav.classList.toggle('sc',y>40);const lr=lab.getBoundingClientRect(),bb=br.getBoundingClientRect();const cr=ct.getBoundingClientRect();nav.classList.toggle('dark',(bb.top<64&&lr.bottom>64)||(cr.top<64))};addEventListener('scroll',onS,{passive:true});onS();
+
+/* ---------- loader ---------- */
+const ld=$('#load');if(RM)ld.remove();else setTimeout(()=>{ld.classList.add('out');setTimeout(()=>ld.remove(),1100);intro()},1500);
+
+function intro(){if(!HAS)return;gsap.from('.hero h1 .ln>span',{yPercent:110,duration:1.1,stagger:.12,ease:'power4.out'});gsap.from('.hero .eyebrow,.hero .sub,.hero .cta',{y:30,opacity:0,duration:1,stagger:.1,delay:.35,ease:'power3.out'});gsap.from('.deck .c',{y:120,opacity:0,rotate:()=>gsap.utils.random(-12,12),duration:1.3,stagger:.14,delay:.3,ease:'expo.out'})}
+
+/* ---------- counters ---------- */
+const count=el=>{const n=+el.dataset.n,dec=+(el.dataset.dec||0),pre=el.dataset.pre||'',suf=el.dataset.suf||'';const o={v:0};gsap.to(o,{v:n,duration:1.6,ease:'power3.out',onUpdate:()=>{el.textContent=pre+(dec?o.v.toFixed(dec).replace('.',','):Math.round(o.v))+suf}})};
+
+if(HAS){
+gsap.registerPlugin(ScrollTrigger);
+$$('.rv').forEach(el=>gsap.to(el,{opacity:1,y:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%'}}));
+figs.forEach(f=>ScrollTrigger.create({trigger:f,start:'top 80%',once:true,onEnter:()=>animFig(f)}));
+$$('.res').forEach(r=>gsap.from(r.children,{y:24,opacity:0,stagger:.08,duration:.8,ease:'power3.out',scrollTrigger:{trigger:r,start:'top 85%'}}));
+$$('.evs').forEach(r=>gsap.from(r.children,{y:30,opacity:0,rotate:-2,stagger:.07,duration:.8,ease:'back.out(1.6)',scrollTrigger:{trigger:r,start:'top 85%'}}));
+const mm=gsap.matchMedia();
+mm.add('(min-width:821px)',()=>{
+const tr=$('#track');const dist=()=>tr.scrollWidth-innerWidth;
+gsap.to(tr,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:'.pin',start:'top top',end:()=>'+='+dist(),pin:true,scrub:1,invalidateOnRefresh:true}});
+const tl=gsap.timeline({scrollTrigger:{trigger:'.breach',start:'top top',end:'bottom bottom',scrub:1}});
+tl.to('.glowline',{opacity:1,duration:.15}).to('.half.l',{xPercent:-105,duration:1,ease:'power2.in'},'<.1').to('.half.r',{xPercent:105,duration:1,ease:'power2.in'},'<').to('.glowline',{scaleX:30,opacity:0,duration:.5},'<.3').from('.breach .msg',{scale:.8,opacity:0,duration:.8},'<');
+});
+ScrollTrigger.create({trigger:'#cifras',start:'top 60%',once:true,onEnter:()=>$$('.panel .big[data-n]').forEach(count)});
+gsap.from('.st6',{y:40,opacity:0,stagger:.1,duration:.8,ease:'back.out(1.7)',scrollTrigger:{trigger:'.factory',start:'top 80%'}});
+gsap.from('.out',{y:40,opacity:0,stagger:.1,duration:.8,ease:'power3.out',scrollTrigger:{trigger:'.outs',start:'top 85%'}});
+gsap.from('.cart',{y:60,opacity:0,rotate:()=>gsap.utils.random(-8,8),stagger:.06,duration:.9,ease:'back.out(1.4)',scrollTrigger:{trigger:'#carts',start:'top 85%'}});
+addEventListener('load',()=>ScrollTrigger.refresh());
+}else{figs.forEach(f=>{f.dataset.done=1});draw()}
+
+/* ---------- 3D planet ---------- */
+const cv=$('#planet');
+if(cv&&typeof THREE!=='undefined'){
+let R;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(e){R=null}
+if(R){
+R.setPixelRatio(Math.min(devicePixelRatio,2));
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(38,1,.1,100);cam.position.set(0,0,6.2);
+let sd=7;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
+const mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
+const base=mk(1024,512),bx=base.getContext('2d');const g=bx.createLinearGradient(0,0,0,512);g.addColorStop(0,'#2a2140');g.addColorStop(.5,'#3b2c55');g.addColorStop(1,'#1a1428');bx.fillStyle=g;bx.fillRect(0,0,1024,512);
+for(let i=0;i<2600;i++){bx.fillStyle=`rgba(${rnd()<.5?'10,8,20':'90,70,120'},${(rnd()*.25).toFixed(2)})`;const r=rnd()*22+2;bx.beginPath();bx.arc(rnd()*1024,rnd()*512,r,0,7);bx.fill()}
+const em=mk(1024,512),ex=em.getContext('2d');ex.fillStyle='#000';ex.fillRect(0,0,1024,512);
+const crack=(x,y,a,len,w,depth)=>{ex.lineWidth=w;ex.strokeStyle='#ff7a3d';ex.shadowColor='#ff9a52';ex.shadowBlur=14;ex.beginPath();ex.moveTo(x,y);for(let i=0;i<len;i++){a+=(rnd()-.5)*.9;x+=Math.cos(a)*9;y+=Math.sin(a)*9;ex.lineTo(x,y);bx.strokeStyle='rgba(8,6,14,.9)';if(depth<3&&rnd()<.07)setTimeout(()=>0);if(depth<3&&rnd()<.06){ex.stroke();crack(x,y,a+(rnd()<.5?1:-1)*(.6+rnd()),len*.5|0,w*.6,depth+1);ex.lineWidth=w;ex.strokeStyle='#ff7a3d';ex.beginPath();ex.moveTo(x,y)}}ex.stroke()};
+for(let i=0;i<9;i++)crack(rnd()*1024,rnd()*512,rnd()*6.3,40+rnd()*40,3.2,0);
+ex.globalCompositeOperation='lighter';ex.shadowBlur=0;
+const tMap=new THREE.CanvasTexture(base),tEm=new THREE.CanvasTexture(em);
+const geo=new THREE.SphereGeometry(1.6,128,128);
+const pos=geo.attributes.position;for(let i=0;i<pos.count;i++){const v=new THREE.Vector3().fromBufferAttribute(pos,i);const n=1+.025*Math.sin(v.x*5.1)*Math.cos(v.y*4.3)+.018*Math.sin(v.z*7.7+v.y*3);v.multiplyScalar(n);pos.setXYZ(i,v.x,v.y,v.z)}geo.computeVertexNormals();
+const mat=new THREE.MeshStandardMaterial({map:tMap,emissiveMap:tEm,emissive:new THREE.Color(1,1,1),emissiveIntensity:1.6,roughness:.95,metalness:.05});
+const planet=new THREE.Mesh(geo,mat);planet.rotation.z=.35;scene.add(planet);
+const atm=new THREE.Mesh(new THREE.SphereGeometry(1.95,64,64),new THREE.ShaderMaterial({transparent:true,side:THREE.BackSide,blending:THREE.AdditiveBlending,depthWrite:false,uniforms:{c:{value:new THREE.Color('#ff5a3c')}},vertexShader:'varying vec3 vN;void main(){vN=normalize(normalMatrix*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'uniform vec3 c;varying vec3 vN;void main(){float i=pow(.62-dot(vN,vec3(0,0,1.)),3.);gl_FragColor=vec4(c,1.)*i*1.6;}'}));scene.add(atm);
+const fr=new THREE.Group();for(let i=0;i<26;i++){const m=new THREE.Mesh(new THREE.TetrahedronGeometry(.05+rnd()*.12,0),new THREE.MeshStandardMaterial({color:0x2a2246,emissive:0xff6a2a,emissiveIntensity:rnd()*.6,roughness:.8}));const a=rnd()*6.28,r=2.2+rnd()*.9,yy=(rnd()-.5)*1.4;m.position.set(Math.cos(a)*r,yy,Math.sin(a)*r);m.userData.s=rnd()*.02+.005;fr.add(m)}scene.add(fr);
+const sg=new THREE.BufferGeometry(),sp=[];for(let i=0;i<700;i++){sp.push((rnd()-.5)*30,(rnd()-.5)*20,-6-rnd()*10)}sg.setAttribute('position',new THREE.Float32BufferAttribute(sp,3));scene.add(new THREE.Points(sg,new THREE.PointsMaterial({color:0x9aa2ff,size:.04,transparent:true,opacity:.7})));
+scene.add(new THREE.AmbientLight(0x6a5a9a,.55));const dl=new THREE.DirectionalLight(0xffd2b0,1.3);dl.position.set(-4,3,5);scene.add(dl);const rim=new THREE.DirectionalLight(0x3d4bff,1.2);rim.position.set(5,-2,-4);scene.add(rim);
+let mx=0,my=0,sc=0,vis=false;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+const size=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.position.z=w/h<.9?7.6:6.2;cam.updateProjectionMatrix()};const ro2=new ResizeObserver(size);ro2.observe(cv);size();
+new IntersectionObserver(es=>{vis=es[0].isIntersecting},{rootMargin:'100px'}).observe(cv);
+const mqS=$('#mq');addEventListener('scroll',()=>{const r=mqS.getBoundingClientRect();sc=Math.max(0,Math.min(1,-r.top/(r.height-innerHeight||1)))},{passive:true});
+const clk=new THREE.Clock();
+const loop=()=>{requestAnimationFrame(loop);if(!vis)return;const t=clk.getElapsedTime();planet.rotation.y=t*.12+sc*3;planet.rotation.x=my*.3;mat.emissiveIntensity=1.3+Math.sin(t*1.6)*.35+sc*.8;fr.rotation.y=-t*.05;fr.children.forEach(m=>{m.rotation.x+=m.userData.s;m.rotation.y+=m.userData.s});scene.rotation.y+=(mx*.4-scene.rotation.y)*.05;R.render(scene,cam)};
+if(RM){vis=true;R.render(scene,cam)}else loop();
+}}
+}
+</script>
+</body>
+</html>
